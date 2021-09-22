@@ -21,4 +21,9 @@
         2. `team portfolio` - This is for direct team level contributions
         3. `fork & pr` - this is for all other contributions
             * If you are not part of the `shasta-csm` team, and shouldn't be; AND if you are not part of `portfolio team` then you should use the `fork and PR` method.  Fork the repository and submit a PR.  This is the standard OSS pattern. [See an example of how to do this.](https://mattstauffer.com/blog/how-to-contribute-to-an-open-source-github-project-using-your-own-fork/)
-    * https://github.com/orgs/Cray-HPE/teams/shasta-csm/repositories
+    1. Figure out which pattern you fit into> Generally you will either need to have a modification of `shasta-csm` or need a `team portfolio` modification. Follow the workflow. If you dont fit one of the workflows, reach out in `#casm-oss-transition`.
+ 1. Which workflow is right for me? (See `#casm-oss-transition` on `cray` workspace)
+    1. `Add repo to Shasta-CSM team` - ask a repo to be enrolled or permissioned changed on a repo for `shasta-csm` team.
+    2. `Add person to Shasta-CSM team` - ask a person to be added to `shasta-csm` team.
+    3. `Add team to repo` - ask a team to be added to a repo as part of their 'portfolio'.
+    4. `Create github account` - ask to enroll a person into Cray-HPE github organization.
