@@ -1,4 +1,46 @@
-### FAQ
+# Github Permissions and Governance
+
+At the time of this writing (2021Q3) Cray-HPE is in a rapid transition from internally hosted stash.us.cray.com to github.com/Cray-HPE. Most repos have not yet been made public open source, yet; though it is our intention to do so as we put our governance components into place. 
+
+There are a handful of teams represented in CSM: 
+
+- `metal`
+- `net`
+- `cloud`
+- `hms`
+- `cms`
+- `pet`
+- `sec`
+
+There might technically be a few other teams, and some hybrid teams, but this is pretty much our current composition.  Each team has a set of repositories that they are responsible for; they own the full development pipeline for the repo.  e.g. `hardware-management` team is responsible for the `hms-firmware-action` repo, and it's artifacts: `cray-fas` docker image, `cray-fas` helm chart.  There are also documentation considerations and manifests, these are not owned by any one team but are shared by many teams. From this we can derive some principles:
+
+### Principle 1 -> where possible avoid 'individual' repo access.
+
+Individuals will come and go over time.  We should never add an individual to a repository (there might be some possible exceptions).  This un-necessarily increases the administration overhead.  Instead, if an individual is the member of a team, say `hms` they should be added to the `hardware-management` team. The `hardware-management` team should be given permissions to a repo if its in their portfolio.
+
+### Principle 2 -> assign teams to repo access according to team portfolio.
+
+There are only two reasons why a team needs to be added to a repo: 
+
+1.  The repo is part of the teams portfolio. e.g. `hms-capmc` is part of the `hms` portfolio so `hardware-management` should be given authority to the repo. 
+2. **RARE**: The repo is part of the shared ownership between multiple teams. i.e. no singular team has the repo as part of its portfolio. Instead see principle 3 
+
+### Principle 3 -> Leverage 'shared CSM teams' for joint ownership repos.
+ 
+Instead of adding 'teams' to repos like docs-csm or the manifest repos we should leverage a common team (e.g. `Shasta-CSM`) where all CSM developers have access to the joint ownership repos.   There might need to be a few 'privilege bands' of teams: ex: `CSM_Admins`, vs `Shasta-CSM`: `CSM_Admins`, have `admin` authority to all repos, `Shasta-CSM` has `write` authority to shared ownership repos only.
+
+### Principle 4 -> Create `admin` teams that retain administrative function, otherwise restrict permission to the least privilege needed. 
+
+In hms we have many developers.  Not all of them need admin authority to the `hardware-management` portfolio repositories.  The correct privilege level is most likely write or maintain (they are very similar). However at least one developer needs to have administrative authority; rather than adding them individually to the repositories, create a `{team}-admin` team that the admin personnel can be assigned to.  This team should be given admin authority to the team portfolio.  e.g. `hardware-management-admin` is the `admin` companion to `hardware-management` team.
+
+### Principle 5 -> Leverage FORK and PR for all authorities outside a team boundary.
+
+If an external collaborator, or external to CSM, but HPE personnel, wants to contribute to a repo they should generally be encouraged to FORK the repo and open a PR.  They should not be added directly to the repo (violates principle 1), nor should they be added to the team (violates principle 2) as this would give that person authority to many more repos than intended.   It is possible that in some cases we might consider adding them to a shared CSM team (in the example of contributing to `docs-csm`), but this is the exception to the rule.   
+
+If you are not part of the team who owns the repo, and its not appropriate for you to be added to that team, you MUST FORK!
+
+
+## FAQ
 
 1. I need to create a github account and be enrolled in the Cray-HPE organization, how do I do that?
     1. [create a github.com account](https://www.wikihow.com/Create-an-Account-on-GitHub)
