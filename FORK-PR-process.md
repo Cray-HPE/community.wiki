@@ -40,3 +40,22 @@ Overview: Once the initial code change is done, the contributor needs to open a 
 
 Process: [Create a Pull Request from a Fork](https://docs.github.com/en/github/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork)
 
+### Diversion of Pull Request into a New Branch
+
+Actor: The team that OWNs the upstream code that has been forked FROM.
+
+Overview: It is quite likely given our setup that a direct PR from FORK into a release branch will not work, because Jenkins will not build the PR or branch.  Furthermore we may have more extensive testing we would like to complete before we 'release'.  Therefore the team needs to divert the PR into a separate branch in the repository so they begin integration towards release. 
+
+Process:  After the external contributor has opened the PR from fork the team reviews the changes.  There is a 'synchronization' that occurs in this phase.  Direct to 'release' branch merges are probably blocked by policy, so the team designee will need to create a NEW branch off of the PR.   Choose very wisely! Ideally the contributor knew what branch to target to begin with, but that may not be the case.     The team MUST know where they want to put the code.     
+
+
+Imagine we have a fork of `PETSHOP` from `Oscar`. His repo is called: `Oscar/Petshop` and his branch is called: `feature/add-dogs`
+
+Oscar opens a PR (# 238) from `Oscar/Petshop/feature/add-dogs` to `PETSHOP/1.0`
+
+From the PR:
+
+1.  Create a new branch (verify it is the correct source branch) & give it a meaningful name that will tie it to the FORK PR.  This should be a short lived branch.  EX. create: `integration/PR-238-targeting-1.0`
+2. Edit the PR and change the destination from `1.0` to `integration/PR-238-targeting-1.0`
+3. Complete the PR review, and when appropriate merge it.
+
