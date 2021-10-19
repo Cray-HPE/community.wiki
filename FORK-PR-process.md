@@ -30,3 +30,9 @@ Actor: The external contributor who wants to make a code change.
 
 Process: [Fork a Repo](https://docs.github.com/en/get-started/quickstart/fork-a-repo)
 
+### Initial Pull Request from Fork
+
+Actor: the external contributor who want to make a code change.
+
+Process: [Create a Pull Request from a Fork](https://docs.github.com/en/github/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork)
+
