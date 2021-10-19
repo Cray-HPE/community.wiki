@@ -75,4 +75,5 @@ Process: After the external PR has been merged into integration the team needs t
 Building on our previous example, once Oscar's PR: #238 has been merged into `integration/PR-238-targeting-1.0` the team should:
 
 1. ensure the code builds and meets any addition code merging gates (testing, QA, deployment, etc).
-2. open a PR from the integration branch to the final destination branch: `PR #239 Merge `integration/PR-238-targeting-1.0` into `release/1.0``
+2. open a PR from the integration branch to the final destination branch: `PR #239 Merge integration/PR-238-targeting-1.0 into release/1.0`
+3. merge PR #239 according to repo policy.
