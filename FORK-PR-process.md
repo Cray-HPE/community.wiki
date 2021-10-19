@@ -28,11 +28,15 @@ There are a few main parts to this:
 
 Actor: The external contributor who wants to make a code change.
 
+Overview: A contributor identifies they would like to make a code change, and its not in their ownership, so they need to make a fork.
+
 Process: [Fork a Repo](https://docs.github.com/en/get-started/quickstart/fork-a-repo)
 
 ### Initial Pull Request from Fork
 
-Actor: the external contributor who want to make a code change.
+Actor: the external contributor who made a code change.
+
+Overview: Once the initial code change is done, the contributor needs to open a PR back to the upstream to integrate it.
 
 Process: [Create a Pull Request from a Fork](https://docs.github.com/en/github/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork)
 
