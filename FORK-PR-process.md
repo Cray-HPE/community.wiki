@@ -28,3 +28,5 @@ There are a few main parts to this:
 
 Actor: The external contributor who wants to make a code change.
 
+Process: [Fork a Repo](https://docs.github.com/en/get-started/quickstart/fork-a-repo)
+
