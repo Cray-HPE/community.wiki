@@ -24,7 +24,7 @@ There are a few main parts to this:
 3. diversion of PR into a new branch
 4. inclusion into mainline(s)
 
-### Initial Fork
+### 1. Initial Fork
 
 Actor: The external contributor who wants to make a code change.
 
@@ -32,7 +32,7 @@ Overview: A contributor identifies they would like to make a code change, and it
 
 Process: [Fork a Repo](https://docs.github.com/en/get-started/quickstart/fork-a-repo)
 
-### Initial Pull Request from Fork
+### 2. Initial Pull Request from Fork
 
 Actor: the external contributor who made a code change.
 
@@ -40,7 +40,7 @@ Overview: Once the initial code change is done, the contributor needs to open a 
 
 Process: [Create a Pull Request from a Fork](https://docs.github.com/en/github/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork)
 
-### Diversion of Pull Request into a New Branch
+### 3. Diversion of Pull Request into a New Branch
 
 Actor: The team that OWNs the upstream code that has been forked FROM.
 
@@ -62,6 +62,17 @@ From the PR:
 
 You wont be able to build the branch or PR until it merges, and we should take care to make sure it is safe and lives up to our standards for contributions.
 
-### Inclusion in Mainline
+### 4. Inclusion in Mainline
 
+Actor: The team that OWNs the upstream code that has been forked FROM.
 
+Overview: Once the PR has been merged into a staging 'integration' branch, the team should make sure it meets the final checks necessary (like building, deployment, etc) then take care to merge the work into 'release' (or appropriate branch). If the work is not ready then the external contributor and team should work out how to reconcile those needed changes according to the repo policies; e.g. new PR by contributor or collaboration between code owners and collaborator.  This is up to the team policy.
+
+Process: After the external PR has been merged into integration the team needs to complete final checks, or perform what ever other missing work needs completed, then be sure to make a new PR to push the code to its final destination.
+
+#### Example Scenario
+
+Building on our previous example, once Oscar's PR: #238 has been merged into `integration/PR-238-targeting-1.0` the team should:
+
+1. ensure the code builds and meets any addition code merging gates (testing, QA, deployment, etc).
+2. open a PR from the integration branch to the final destination branch: `PR #239 Merge `integration/PR-238-targeting-1.0` into `release/1.0``
