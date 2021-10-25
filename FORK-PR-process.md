@@ -52,4 +52,4 @@ Overview:
     1. This might be directly INTO a releasable branch, or into a integration branch for further testing (based on repo/team policy).  
 
 * There is a 'synchronization' that occurs in this phase. The team that OWNs the code will need to engage with the contributor who opened the PR to help them ensure the PR meets standards and is appropriate. 
-* Important node, just because a PR meets internal quality standards is not a guarantee that the code will be accepted, each team retains the final authority to reject PRs from contributors as they are the maintainers of the source code. 
+* Important note, just because a PR meets internal quality standards is not a guarantee that the code will be accepted, each team retains the final authority to reject PRs from contributors as they are the maintainers of the source code. 
