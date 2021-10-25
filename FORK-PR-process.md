@@ -49,6 +49,7 @@ Actor: The team that OWNs the upstream code that has been forked FROM.
 Overview: 
 
 1. The team the OWNs the upstream code must verify that the code change is functionally correct and is compliance with our internal standards. 1. Upon approval the code may be directly merged into the branch the team chooses.  
+    
     1. This might be directly INTO a releasable branch, or 
     1. into a integration branch for further testing (based on repo/team policy).  
 
