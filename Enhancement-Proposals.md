@@ -24,11 +24,11 @@ A [dashboard](https://github.com/Cray-HPE/community/projects/2) in the Cray-HPE/
 
 Remember that the EP is not a re-hash of the design or a place to design by committee. Instead it provides information to CASM technical leadership about the change and where they can find more information about the proposed changes.
 
-* Who Creates an EP
+## Who Creates an EP
 
 Anyone can create an EP. CASM technical leaders choose to approve or reject individual EPs.
 
-* EP Process
+## EP Process
 
 1. Capture customer requirements and enhancements and design a solution.
 1. Socialize the solution and capture feedback to ensure the design's fidelity is high. Do this with the teams that will eventually implement the change and the CSM SIG membership.
