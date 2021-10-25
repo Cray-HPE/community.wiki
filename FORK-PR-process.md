@@ -1,6 +1,6 @@
 # Proposed process for how to conduct Fork PRs 
 
-2021-10-19 | Andrew Nieuwsma 
+2021-10-25 | Andrew Nieuwsma 
 Approval Pending
 
 ## Introduction
@@ -13,7 +13,7 @@ There are only a few methods of contribution to repositories beyond 'emailing ch
 * `Direct contribution` where a user has authority to the repository and can make branches, open PRs, and participate in the approval process.
 * `FORK contribution` where a user has the authority to fork the repository, make branches on their fork, open a PR back into the original project (should they desire).  
 
-Fork contribution is the standard model because it allows contributions without un-necessarily expanding the privileges of the users to have authority to actually change the source code. Further more FORK's should NEVER be built directly on the internal build system, as this would be a direct injection mechanism into the build environment, and potentially the rest of the enterprise. If `Olivia` the outsider, who doesnt work for the company, could directly open a PR, and change the jenkinsfile so that it executes scripts on the build hosts; this is a serious attack vector that could lead to serious problems. D.O.S., violation of C.I.A., etc. 
+Fork contribution is the standard model because it allows contributions without un-necessarily expanding the privileges of the users to have authority to actually change the source code. We have carefully set the execution permissions for Jenkins so that a ForkPR build will use the Target (what is merged INTO) as the base for its Jenkinsfile.  This eliminates a fair amount of risk from the outside actor modifying the direct build invocation script (the jenkinsfile) and causing it to do something malicious.  We have also applied similar settings to Github actions to protect them.  However, we must always be on guard for code changes into our repositories that onced merged would pose a security risk to our build hosts, environment, or product. 
 
 The fork contribution model should be used 'inside the company' for teams that do not own the code base.  E.g. if team X wants to make a change to team Y's code, then they too should follow the fork model. Direct access to team Y's code base should not be permitted unless it is truly a shared code base.  Likely Team X will not take the triage responsibility for Team Y's code change, so they should not have the access.  This is not meant to be political, but is meant to preserve team autonomy. 
 
@@ -42,40 +42,8 @@ Overview: Once the initial code change is done, the contributor needs to open a 
 
 Process: [Create a Pull Request from a Fork](https://docs.github.com/en/github/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork)
 
-### 3. Diversion of Pull Request into a New Branch
+### 3. Approval of Pull Request
 
 Actor: The team that OWNs the upstream code that has been forked FROM.
 
-Overview: It is quite likely given our setup that a direct PR from FORK into a release branch will not work, because Jenkins will not build the PR or branch.  Furthermore we may have more extensive testing we would like to complete before we 'release'.  Therefore the team needs to divert the PR into a separate branch in the repository so they begin integration towards release. 
-
-Process:  After the external contributor has opened the PR from fork the team reviews the changes.  There is a 'synchronization' that occurs in this phase.  Direct to 'release' branch merges are probably blocked by policy, so the team designee will need to create a NEW branch off of the PR.   Choose very wisely! Ideally the contributor knew what branch to target to begin with, but that may not be the case.     The team MUST know where they want to put the code.  Once the PR has been Diverted, merge it, then proceed onto the final step in the process.
-
-#### Example Scenario
-
-Imagine we have a fork of `PETSHOP` from `Oscar`. His repo is called: `Oscar/Petshop` and his branch is called: `feature/add-dogs`
-
-Oscar opens a PR (# 238) from `Oscar/Petshop/feature/add-dogs` to `PETSHOP/1.0`
-
-From the PR:
-
-1.  Create a new branch (verify it is the correct source branch) & give it a meaningful name that will tie it to the FORK PR.  This should be a short lived branch.  EX. create: `integration/PR-238-targeting-1.0`
-2. Edit the PR and change the destination from `1.0` to `integration/PR-238-targeting-1.0`
-3. Complete the PR review, and when appropriate merge it.
-
-You wont be able to build the branch or PR until it merges, and we should take care to make sure it is safe and lives up to our standards for contributions.
-
-### 4. Inclusion in Mainline
-
-Actor: The team that OWNs the upstream code that has been forked FROM.
-
-Overview: Once the PR has been merged into a staging 'integration' branch, the team should make sure it meets the final checks necessary (like building, deployment, etc) then take care to merge the work into 'release' (or appropriate branch). If the work is not ready then the external contributor and team should work out how to reconcile those needed changes according to the repo policies; e.g. new PR by contributor or collaboration between code owners and collaborator.  This is up to the team policy.
-
-Process: After the external PR has been merged into integration the team needs to complete final checks, or perform what ever other missing work needs completed, then be sure to make a new PR to push the code to its final destination.
-
-#### Example Scenario
-
-Building on our previous example, once Oscar's PR: #238 has been merged into `integration/PR-238-targeting-1.0` the team should:
-
-1. ensure the code builds and meets any addition code merging gates (testing, QA, deployment, etc).
-2. open a PR from the integration branch to the final destination branch: `PR #239 Merge integration/PR-238-targeting-1.0 into release/1.0`
-3. merge PR #239 according to repo policy.
+Overview: The team the OWNs the upstream code must verify that the code change is functionally correct and is compliance with our internal standards. Upon approval the code may be directly merged into the branch the team chooses.  This might be directly INTO a releasable branch, or into a integration branch for further testing (based on repo/team policy).  There is a 'synchronization' that occurs in this phase. The team that OWNs the code will need to engage with the contributor who opened the PR to help them ensure the PR meets standards and is appropriate. Important node, just because a PR meets internal quality standards is not a guarantee that the code will be accepted, each team retains the final authority to reject PRs from contributors as they are the maintainers of the source code. 
