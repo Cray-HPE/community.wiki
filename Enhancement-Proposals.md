@@ -59,7 +59,7 @@ The Solution Interoperability Team (SIT) was formed to address topics that affec
 
 To enable quick response, the team will primarily utilize [this Confluence page - Internal to Cray ONLY](https://connect.us.cray.com/confluence/display/HPCSWPM/Solution+Interoperability+Team) and the [`#solution-interoperability-team`](https://cray.slack.com/archives/C028132JK88) Slack channel to discuss topics and record results.  When necessary, meetings will be scheduled to discuss topics with the affected product representatives and interested parties.
 
-### Process
+### SIT Process
 1. A submitter adds a new topic to the Topics table on this page and fills in as much information as possible.  All topics should ideally have a corresponding Jira issue to track detailed discussion and to link to existing or future related Jira issues.
 1. Once the topic has been added to the Confluence page, the submitter sends email to the solution-interoperability-team mailing list announcing the topic and providing details.
 1. Team representatives must monitor the mailing list.  When a new issue is announced, team representatives should review/discuss ASAP.  This can be done via the corresponding Jira and the #solution-interoperability-team Slack channel.  The product representative most closely related to the issue should help drive the discussion.  Product representatives are responsible for including additional subject matter experts in the discussion.  Dean Roe will monitor topics and prod team representatives if discussion stalls.
