@@ -1,4 +1,10 @@
-# CSM Enhancement Proposals
+Authors: Randy Kleinman, Andrew Nieuwsma
+Date: 2021-10-26 | Approved
+
+# Overview:
+This document describes two change management processes that CSM will rely on.  `Enhancement Proposals` and `Solution Interoperability Team` notifications.  This document describes when and how to follow each process and why it is important to be followed.
+
+# Enhancement Proposals (EP)
 
 ## What is an EP
 
@@ -37,9 +43,15 @@ Anyone can create an EP. CASM technical leaders choose to approve or reject indi
 1. Implement the change and get it released to users.
 1. Celebrate and do it again!
 
-# POST EP steps -> SIT.
+# Solution Interoperability Team (SIT) engagement.
 
-Once the change has been reviewed and approved, it may also need to be assessed for submission through the SIT (Solution Interoperability Team) process.  The SIT process has a Slack channel on the main Cray workspace: [`#solution-interoperability-team`](https://cray.slack.com/archives/C028132JK88). It is required that an EP go through SIT if the change is reasonably anticipated to change: a published API of CSM, a known published artifact that other teams depend on, a known published process that other teams depend on.  The purpose of this review is to not be overly restrictive but to ensure that all aspects of our technical leadership across the business are aware of changes that would impact their architecture and operations. We maintain the liberty to change our software as our business needs evolve, but this process is used to help keep other teams (outside CSM) in sync with our changes.
+Once the EP change has been reviewed and approved by the CSM tech leads, it may also need to be assessed for submission through the SIT (Solution Interoperability Team) process.  The SIT process has a Slack channel on the main Cray workspace: [`#solution-interoperability-team`](https://cray.slack.com/archives/C028132JK88). It is required that an EP go through SIT if the change is reasonably anticipated to change: 
+
+* published API of CSM
+* known published artifact
+* known published process
+
+The purpose of this review is to not be overly restrictive but to ensure that all aspects of our technical leadership across the business are aware of changes that would impact their architecture and operations. We maintain the liberty to change our software as our business needs evolve, but this process is used to help keep other teams (outside CSM) in sync with our changes.
 
 ## SIT Overview:
 
