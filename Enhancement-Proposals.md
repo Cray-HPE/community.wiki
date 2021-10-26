@@ -36,3 +36,21 @@ Anyone can create an EP. CASM technical leaders choose to approve or reject indi
 1. Follow the CSM feature proposal process in Jira (CASMFEAT project) to get the change planned on the CSM project timelines.
 1. Implement the change and get it released to users.
 1. Celebrate and do it again!
+
+# POST EP steps -> SIT.
+
+Once the change has been reviewed and approved, it may also need to be assessed for submission through the SIT (Solution Interoperability Team) process.  The SIT process has a Slack channel on the main Cray workspace: [`#solution-interoperability-team`](https://cray.slack.com/archives/C028132JK88). It is required that an EP go through SIT if the change is reasonably anticipated to change: a published API of CSM, a known published artifact that other teams depend on, a known published process that other teams depend on.  The purpose of this review is to not be overly restrictive but to ensure that all aspects of our technical leadership across the business are aware of changes that would impact their architecture and operations. We maintain the liberty to change our software as our business needs evolve, but this process is used to help keep other teams (outside CSM) in sync with our changes.
+
+## SIT Overview:
+
+The Solution Interoperability Team (SIT) was formed to address topics that affect multiple products.  It provides an official and public forum that anyone can use to bring topics to the attention of product technical representatives for discussion and resolution.  This includes forward-looking topics as well as short-term issues.  Each designated product representative is responsible for reviewing incoming topics in a timely manner and working with the other representatives to document an agreed-upon solution if the topic affects their product.  
+
+To enable quick response, the team will primarily utilize [this Confluence page - Internal to Cray ONLY](https://connect.us.cray.com/confluence/display/HPCSWPM/Solution+Interoperability+Team) and the [`#solution-interoperability-team`](https://cray.slack.com/archives/C028132JK88) Slack channel to discuss topics and record results.  When necessary, meetings will be scheduled to discuss topics with the affected product representatives and interested parties.
+
+### Process
+1. A submitter adds a new topic to the Topics table on this page and fills in as much information as possible.  All topics should ideally have a corresponding Jira issue to track detailed discussion and to link to existing or future related Jira issues.
+1. Once the topic has been added to the Confluence page, the submitter sends email to the solution-interoperability-team mailing list announcing the topic and providing details.
+1. Team representatives must monitor the mailing list.  When a new issue is announced, team representatives should review/discuss ASAP.  This can be done via the corresponding Jira and the #solution-interoperability-team Slack channel.  The product representative most closely related to the issue should help drive the discussion.  Product representatives are responsible for including additional subject matter experts in the discussion.  Dean Roe will monitor topics and prod team representatives if discussion stalls.
+1. If discussion via Jira and the Slack channel is not sufficient to drive the topic to resolution, the submitter and their product representative should schedule a meeting with the affect product team representatives and subject matter experts.
+1. Results of the team review should be summarized in the corresponding Jira issue by the submitter and their product representative and also recorded in the table below. 
+1. A product representative from each product must record their approval of the topic in the table.
