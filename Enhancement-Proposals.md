@@ -43,7 +43,7 @@ Anyone can create an EP. CASM technical leaders choose to approve or reject indi
 1. Implement the change and get it released to users.
 1. Celebrate and do it again!
 
-# Solution Interoperability Team (SIT) engagement.
+# Solution Interoperability Team (SIT) Engagement
 
 Once the EP change has been reviewed and approved by the CSM tech leads, it may also need to be assessed for submission through the SIT (Solution Interoperability Team) process.  The SIT process has a Slack channel on the main Cray workspace: [`#solution-interoperability-team`](https://cray.slack.com/archives/C028132JK88). It is required that an EP go through SIT if the change is reasonably anticipated to change: 
 
