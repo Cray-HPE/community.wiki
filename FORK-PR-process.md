@@ -1,7 +1,7 @@
 # Proposed process for how to conduct Fork PRs 
 
 2021-10-25 | Andrew Nieuwsma 
-Approval Pending
+Approved.
 
 ## Introduction
 
