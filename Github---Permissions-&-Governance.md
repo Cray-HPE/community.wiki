@@ -68,4 +68,4 @@ If you are not part of the team who owns the repo, and its not appropriate for y
     1. `Add repo to Shasta-CSM team` - ask a repo to be enrolled or permissioned changed on a repo for `shasta-csm` team.
     2. `Add person to Shasta-CSM team` - ask a person to be added to `shasta-csm` team.
     3. `Add team to repo` - ask a team to be added to a repo as part of their 'portfolio'.
-    4. `Create github account` - ask to enroll a person into Cray-HPE github organization.
+    4. `Enroll in Cray-HPE OSS` - ask to enroll a person into Cray-HPE github organization.
