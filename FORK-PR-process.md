@@ -1,6 +1,6 @@
-# Proposed process for how to conduct Fork PRs 
+# process for how to conduct Fork PRs 
 
-2021-10-25 | Andrew Nieuwsma 
+2021-10-25 | Andrew Nieuwsma | 
 Approved.
 
 ## Introduction
