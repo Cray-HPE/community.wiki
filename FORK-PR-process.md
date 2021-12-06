@@ -57,3 +57,4 @@ Overview:
 
 * There is a 'synchronization' that occurs in this phase. The team that OWNs the code will need to engage with the contributor who opened the PR to help them ensure the PR meets standards and is appropriate. 
 * Important note, just because a PR meets internal quality standards is not a guarantee that the code will be accepted, each team retains the final authority to reject PRs from contributors as they are the maintainers of the source code. 
+* The team that OWNs the code should set own of its members as the **assignee** who is delegated to shepherd this PR through the process.
