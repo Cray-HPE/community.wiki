@@ -1,5 +1,5 @@
-* Container images
-* Helm charts
-* Loftsman manifests
-* RPMs
-* Security scanning
+# Container images
+# Helm charts
+# Loftsman manifests
+# RPMs
+# Security scanning
