@@ -22,6 +22,9 @@
   * Use [CSM built third-party images](https://github.com/Cray-HPE/container-images) as necessary to resolve vulnerabilities, not to
     avoid upgrades.
 
+  * Use _stable_ CSM images (i.e., with repository prefix `artifactory.algol60.net/csm-docker/stable`) by default,
+    and **never** use _unstable_ images in a released chart version.
+
 * Specify image settings in values.yaml following this convention:
 
   ```
