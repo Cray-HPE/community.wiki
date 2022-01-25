@@ -1,118 +1,118 @@
 # Container images
 
-* Building container images:
+## Building container images:
 
-  * CSM Jenkins currently uses docker; although, verifying interoperability with podman and buildah is recommended. The defacto
-    standard GitHub Action for building and pushing images is [docker/build-push-action](https://github.com/docker/build-push-action),
-    which uses [Buildx](https://github.com/docker/buildx).
+* CSM Jenkins currently uses docker; although, verifying interoperability with podman and buildah is recommended. The defacto
+  standard GitHub Action for building and pushing images is [docker/build-push-action](https://github.com/docker/build-push-action),
+  which uses [Buildx](https://github.com/docker/buildx).
 
-  * [Use multi-stage builds](https://docs.docker.com/develop/develop-images/multistage-build/) as appropriate
+* [Use multi-stage builds](https://docs.docker.com/develop/develop-images/multistage-build/) as appropriate
 
-  * Sign container images using [cosign](https://github.com/sigstore/cosign) with the
-    [CSM build key](https://github.com/Cray-HPE/csm/tree/main/security/sign/keys#build-keys) corresponding to the CI pipeline used:
+* Sign container images using [cosign](https://github.com/sigstore/cosign) with the
+  [CSM build key](https://github.com/Cray-HPE/csm/tree/main/security/sign/keys#build-keys) corresponding to the CI pipeline used:
 
-    * For CSM Jenkins, the csm-shared-library function [`publishCsmDockerImage` automatically signs
-      images](https://github.com/Cray-HPE/csm-shared-library/blob/main/vars/publishCsmDockerImage.groovy#L59)
-      after pushing them to the registry.
+  * For CSM Jenkins, the csm-shared-library function [`publishCsmDockerImage` automatically signs
+    images](https://github.com/Cray-HPE/csm-shared-library/blob/main/vars/publishCsmDockerImage.groovy#L59)
+    after pushing them to the registry.
 
-    * For GitHub Actions, see the [Cray-HPE/nexus3 build.yaml 
-      workflow](https://github.com/Cray-HPE/csm-shared-library/blob/main/vars/publishCsmDockerImage.groovy#L59)
-      as an example. The `COSIGN_KEY` Cray-HPE organization secret is available and intended to be passed as the argument to the
-      `-key` option. Note that access to the GCP KMS requires authentication using the service account key in the `COSIGN_GCP_SA_KEY`
-      secret. For example:
+  * For GitHub Actions, see the [Cray-HPE/nexus3 build.yaml 
+    workflow](https://github.com/Cray-HPE/csm-shared-library/blob/main/vars/publishCsmDockerImage.groovy#L59)
+    as an example. The `COSIGN_KEY` Cray-HPE organization secret is available and intended to be passed as the argument to the
+    `-key` option. Note that access to the GCP KMS requires authentication using the service account key in the `COSIGN_GCP_SA_KEY`
+    secret. For example:
 
-      ```
-      name: Build image
+    ```
+    name: Build image
 
-      on:
-        push:
-          branches:
-            - '**'
-          tags:
-            - 'v*.*.*'
-        pull_request:
-          branches:
-            - main
-        workflow_dispatch:
+    on:
+      push:
+        branches:
+          - '**'
+        tags:
+          - 'v*.*.*'
+      pull_request:
+        branches:
+          - main
+      workflow_dispatch:
 
-      env:
-        registry: artifactory.algol60.net/csm-docker
-        image_name: nexus3
+    env:
+      registry: artifactory.algol60.net/csm-docker
+      image_name: nexus3
 
-      jobs:
-        build:
-          runs-on: ubuntu-latest
+    jobs:
+      build:
+        runs-on: ubuntu-latest
 
-          permissions:
-            contents: 'read'
-            id-token: 'write'
+        permissions:
+          contents: 'read'
+          id-token: 'write'
 
-          steps:
-            - name: Checkout
-              uses: actions/checkout@v2
+        steps:
+          - name: Checkout
+            uses: actions/checkout@v2
 
-            - name: Docker meta
-              id: meta
-              uses: docker/metadata-action@v3
-              with:
-                images: ${{ env.registry }}/${{ startsWith(github.ref, 'refs/tags/v') && 'stable' || 'unstable' }}/${{ env.image_name }}
-                labels: |
-                  org.opencontainers.image.vendor=Hewlett Packard Enterprise Development LP
-                tags: |
-                  type=schedule
-                  type=ref,event=branch
-                  type=ref,event=pr
-                  type=semver,pattern={{version}}
-                  type=semver,pattern={{major}}.{{minor}}
-                  type=semver,pattern={{major}},enable=${{ !startsWith(github.ref, 'refs/tags/v0.') }}
-                  type=sha,format=short,prefix=
+          - name: Docker meta
+            id: meta
+            uses: docker/metadata-action@v3
+            with:
+              images: ${{ env.registry }}/${{ startsWith(github.ref, 'refs/tags/v') && 'stable' || 'unstable' }}/${{ env.image_name }}
+              labels: |
+                org.opencontainers.image.vendor=Hewlett Packard Enterprise Development LP
+              tags: |
+                type=schedule
+                type=ref,event=branch
+                type=ref,event=pr
+                type=semver,pattern={{version}}
+                type=semver,pattern={{major}}.{{minor}}
+                type=semver,pattern={{major}},enable=${{ !startsWith(github.ref, 'refs/tags/v0.') }}
+                type=sha,format=short,prefix=
 
-            - name: Set up QEMU
-              uses: docker/setup-qemu-action@v1
+          - name: Set up QEMU
+            uses: docker/setup-qemu-action@v1
 
-            - name: Set up Docker Buildx
-              uses: docker/setup-buildx-action@v1
+          - name: Set up Docker Buildx
+            uses: docker/setup-buildx-action@v1
 
-            - name: Install cosign
-              uses: sigstore/cosign-installer@main
+          - name: Install cosign
+            uses: sigstore/cosign-installer@main
 
-            - name: Check cosign install
-              run: cosign version
+          - name: Check cosign install
+            run: cosign version
 
-            - id: 'auth'
-              name: 'Authenticate to Google Cloud'
-              uses: 'google-github-actions/auth@v0'
-              with:
-                workload_identity_provider: 'projects/672506737953/locations/global/workloadIdentityPools/github-cray-hpe/providers/github'
-                service_account: 'cosign@sdlc-ops.iam.gserviceaccount.com'
+          - id: 'auth'
+            name: 'Authenticate to Google Cloud'
+            uses: 'google-github-actions/auth@v0'
+            with:
+              workload_identity_provider: 'projects/672506737953/locations/global/workloadIdentityPools/github-cray-hpe/providers/github'
+              service_account: 'cosign@sdlc-ops.iam.gserviceaccount.com'
 
-            - name: Set up Google Cloud SDK
-              uses: google-github-actions/setup-gcloud@v0
+          - name: Set up Google Cloud SDK
+            uses: google-github-actions/setup-gcloud@v0
 
-            - name: Use gcloud CLI
-              run: gcloud info
+          - name: Use gcloud CLI
+            run: gcloud info
 
-            - name: Login to Artifactory Registry
-              uses: docker/login-action@v1
-              with:
-                registry: ${{ env.registry }}
-                username: ${{ secrets.ARTIFACTORY_ALGOL60_USERNAME }}
-                password: ${{ secrets.ARTIFACTORY_ALGOL60_TOKEN }}
+          - name: Login to Artifactory Registry
+            uses: docker/login-action@v1
+            with:
+              registry: ${{ env.registry }}
+              username: ${{ secrets.ARTIFACTORY_ALGOL60_USERNAME }}
+              password: ${{ secrets.ARTIFACTORY_ALGOL60_TOKEN }}
 
-            - name: Build and push
-              uses: docker/build-push-action@v2
-              with:
-                context: .
-                push: ${{ github.event_name != 'pull_request' }}
-                tags: ${{ steps.meta.outputs.tags }}
-                labels: ${{ steps.meta.outputs.labels }}
+          - name: Build and push
+            uses: docker/build-push-action@v2
+            with:
+              context: .
+              push: ${{ github.event_name != 'pull_request' }}
+              tags: ${{ steps.meta.outputs.tags }}
+              labels: ${{ steps.meta.outputs.labels }}
 
-            - name: Sign image tags
-              if: ${{ github.event_name != 'pull_request' }}
-              env:
-                COSIGN_KEY: ${{ secrets.COSIGN_KEY }}
-                IMAGE: ${{ steps.meta.outputs.tags }}
-              run: cosign sign -key $COSIGN_KEY $IMAGE
+          - name: Sign image tags
+            if: ${{ github.event_name != 'pull_request' }}
+            env:
+              COSIGN_KEY: ${{ secrets.COSIGN_KEY }}
+              IMAGE: ${{ steps.meta.outputs.tags }}
+            run: cosign sign --key $COSIGN_KEY $IMAGE
       ```
 
 # Helm charts
