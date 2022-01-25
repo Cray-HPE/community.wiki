@@ -37,7 +37,7 @@
 
     env:
       registry: artifactory.algol60.net/csm-docker
-      image_name: nexus3
+      #image_name: your-image-name
 
     jobs:
       build:
@@ -111,8 +111,8 @@
             if: ${{ github.event_name != 'pull_request' }}
             env:
               COSIGN_KEY: ${{ secrets.COSIGN_KEY }}
-              IMAGE: ${{ steps.meta.outputs.tags }}
-            run: cosign sign --key $COSIGN_KEY $IMAGE
+              IMAGES: ${{ steps.meta.outputs.tags }}
+            run: sort -t ':' -k '1,1' -u <<< "$IMAGES" | xargs -t -n 1 cosign sign --key "$COSIGN_KEY"
       ```
 
 # Helm charts
