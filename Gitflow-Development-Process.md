@@ -14,6 +14,84 @@ After reviewing several development workflows, [git-flow](https://nvie.com/posts
 
 While some repositories may benefit from transitioning to a git-flow model, each component should be evaluated for git-flow's usefulness to the development and release of the component. If git-flow is a good match, this document provides a guide for CSM contributors to work through  transitioning to and using git-flow for development, release, and support of components.
 
+The rest of this document assume you are familiar with git-flow and the branching, tagging, and overall workflow.
+
 # Developer Guide
 
-## Tools to install
+## Developer Environment
+
+### `git flow` Plugin
+
+While not required, the `git flow` plugin is useful to provide short subcommands to create and publish git-flow branches.
+
+* [gitflow](https://github.com/nvie/gitflow) repository
+* [installation manual](https://github.com/nvie/gitflow/wiki/Installation)
+* How-to pages:
+  * Overview: https://jeffkreeftmeijer.com/git-flow/
+  * Cheatsheet: https://danielkummer.github.io/git-flow-cheatsheet/
+
+**WARNING**: Since CSM repositories rely on pull requests in GitHub to introduce changes, the `git flow [...] finish` subcommand should be avoided since it merges feature/release/hotfix branches into _local_ develop and main/master branches, which generally cannot be pushed to directly. The `start` and `publish` branches are the most useful in a pull request environment. 
+
+### GitVersion
+
+GitVersion is an open-source project that aims to simplify the process of code versioning based on [SemVer](https://semver.org) and git-flow and has all kind of integration's with different build systems. With just a config file in the repository, it autogenerates versions by inferring the branching model and parsing `git` commit and tagging history.
+
+* Documentation: https://gitversion.net/docs/
+* Installation: https://gitversion.net/docs/usage/cli/installation
+* Configuration Guide: https://gitversion.net/docs/reference/configuration
+* How GitVersion calculates version on git-flow branches: https://gitversion.net/docs/learn/branching-strategies/gitflow/examples
+
+#### Example GitVersion.yml File
+
+The following `GitVersion.yml` file serves as a basic configuration that works less in the CSM component repositories. It includes the following:
+
+* `main` or `master` as the production-ready release branch
+* `develop` as the latest development changes for the "next release", where the next release is a minor version increment from the latest production release
+* `release/...` branches that start with a number, ignoring historic CSM monolith release branches (e.g. `release/csm-1.0`)
+* `feature[s]/...` branches for new development
+* `hotfix/...` branches for fixes to production releases
+
+Other branches are GitVersion defaults and may or may not be used.
+
+```yaml
+# Gitflow Configuration for this repository
+mode: ContinuousDeployment
+branches:
+  main:
+    regex: ^master$|^main$
+    mode: ContinuousDelivery
+  develop:
+    regex: ^develop$
+    increment: Minor
+    mode: ContinuousDeployment
+  release:
+    # Do not consider legacy release/[shasta,csm]-* branches as gitflow release branches
+    regex: ^release\/[\d.]+
+    mode: ContinuousDelivery
+  feature:
+    regex: ^features?[/-]
+    mode: ContinuousDelivery
+  pull-request:
+    regex: ^(pull|pull\-requests|pr)[/-]
+    mode: ContinuousDelivery
+  hotfix:
+    regex: ^hotfix(es)?[/-]
+    tag: hotfix
+    mode: ContinuousDelivery
+  support:
+    regex: ^support[/-]
+    mode: ContinuousDelivery
+ignore:
+  sha: []
+merge-message-formats: {}
+```
+
+### GitHub CLI
+
+The GitHub CLI is very useful for interacting with GitHub actions and pull requests from the command line. Developers can increase their productivity by reducing switching back and forth between their terminal and the GitHub web to do simple tasks.
+
+* [Main page](https://cli.github.com/) including installation instructions
+
+## Branching Convention
+
+## Versioning
