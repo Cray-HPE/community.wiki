@@ -54,17 +54,19 @@ The GitHub CLI is very useful for interacting with GitHub actions and pull reque
 
 ## Branch Conventions
 
+Branching in the CSM environments using this workflow follow with the recommended git-flow naming conventions:
+
+* `main` (or `master`) as the production-ready release branch,
+* `develop` as the latest development changes for the "next release", where the next release is a minor version increment (this is configurable in GitVersion) from the latest production release,
+* `release/[X.Y.Z]` branches for upcoming (beta) releases that are ready for final testing and/or hardening,
+* `feature[s]/...` branches for new features, or upcoming bug fixes that are not critical patches,
+* `hotfix/...` branches for critical fixes to production releases
+
+Historic CSM monolith release branches (e.g. `release/csm-1.0`) should be ignored in the git-flow workflow. Backports and hotfixes to these branches should continue with the workflows associated with these branches.
+
 #### Example GitVersion.yml File
 
-The following `GitVersion.yml` file serves as a basic configuration that works less in the CSM component repositories. It includes the following:
-
-* `main` or `master` as the production-ready release branch
-* `develop` as the latest development changes for the "next release", where the next release is a minor version increment from the latest production release
-* `release/...` branches that start with a number, ignoring historic CSM monolith release branches (e.g. `release/csm-1.0`)
-* `feature[s]/...` branches for new development
-* `hotfix/...` branches for fixes to production releases
-
-Other branches are GitVersion defaults and may or may not be used.
+The following `GitVersion.yml` file serves as a basic configuration that more or less works in most CSM component repositories. 
 
 ```yaml
 # Gitflow Configuration for this repository
@@ -99,13 +101,15 @@ ignore:
 merge-message-formats: {}
 ```
 
+Other branches such as `support` and `pull-request` are GitVersion defaults and may or may not be used.
+
 ## Versioning
 
 This guide will assume that GitVersion is being used in the repository. After installing the `gitversion` CLI tool, either run the `gitversion init` utility to set up the configuration file, or use the file from above (recommended).
 
 ### Get the version
 
-Run `gitversion` with no options to get JSON output:
+Run `gitversion` with no options to get full JSON versioning output:
 
 ```bash
 joe@dev ~/repo (develop) $ gitversion
@@ -144,12 +148,14 @@ All of the variables that are output are explained in the [GitVersion docs](http
 
 For the Branching Convention associated with the sample `GitVersion.yml` file, the `PreReleaseLabel`s are as follows:
 
-| PreReleaseLabel   | Branch          | Release Type                |
-|-------------------|-----------------|-----------------------------|
-| alpha             | `develop`       | prerelease (unstable)       |
-| beta              | `release/**`    | prerelease (stable)         |
-| hotfix            | `hotfix/**`     | prerelease (stable bugfix)  |
-| (empty)           | `main`/`master` | production release (stable) | 
+| PreReleaseLabel   | Branch          | Release Type                | Example          |
+|-------------------|-----------------|-----------------------------|------------------|
+| alpha             | `develop`       | prerelease (unstable)       | 1.4.24-alpha.16  |
+| beta              | `release/**`    | prerelease (stable)         | 1.4.24-beta.16   |
+| hotfix            | `hotfix/**`     | prerelease (stable bugfix)  | 1.4.24-hotfix.16 |
+| (empty)           | `main`/`master` | production release (stable) | 1.4.24           |
+
+For a stable release (e.g. `1.4.24`), no prerelease information is present.
 
 ## Workflows
 
