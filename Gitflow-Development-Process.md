@@ -36,12 +36,23 @@ While not required, the `git flow` plugin is useful to provide short subcommands
 
 ### GitVersion
 
-GitVersion is an open-source project that aims to simplify the process of code versioning based on [SemVer](https://semver.org) and git-flow and has all kind of integration's with different build systems. With just a config file in the repository, it autogenerates versions by inferring the branching model and parsing `git` commit and tagging history.
+GitVersion is an open-source project that aims to simplify the process of code versioning based on [SemVer](https://semver.org) and git-flow and has all kind of integrations with different build systems. With just a config file in the repository, it autogenerates versions by inferring the branching model and parsing `git` commit and tagging history.
 
 * Documentation: https://gitversion.net/docs/
 * Installation: https://gitversion.net/docs/usage/cli/installation
 * Configuration Guide: https://gitversion.net/docs/reference/configuration
 * How GitVersion calculates version on git-flow branches: https://gitversion.net/docs/learn/branching-strategies/gitflow/examples
+
+GitVersion is optional if a component has its own custom means of determining versions. See the "Branch Conventions" section for how GitVersion relates to git-flow branches.
+
+### GitHub CLI
+
+The GitHub CLI is very useful for interacting with GitHub actions and pull requests from the command line. Developers can increase their productivity by reducing switching back and forth between their terminal and the GitHub web to do simple tasks.
+
+* [Main page](https://cli.github.com/) including installation instructions
+* [Manual](https://cli.github.com/manual/gh)
+
+## Branch Conventions
 
 #### Example GitVersion.yml File
 
@@ -88,16 +99,57 @@ ignore:
 merge-message-formats: {}
 ```
 
-### GitHub CLI
-
-The GitHub CLI is very useful for interacting with GitHub actions and pull requests from the command line. Developers can increase their productivity by reducing switching back and forth between their terminal and the GitHub web to do simple tasks.
-
-* [Main page](https://cli.github.com/) including installation instructions
-* [Manual](https://cli.github.com/manual/gh)
-
 ## Versioning
 
-## Branching Convention
+This guide will assume that GitVersion is being used in the repository. After installing the `gitversion` CLI tool, either run the `gitversion init` utility to set up the configuration file, or use the file from above (recommended).
+
+### Get the version
+
+Run `gitversion` with no options to get JSON output:
+
+```bash
+joe@dev ~/repo (develop) $ gitversion
+{
+  "Major": 1,
+  "Minor": 4,
+  "Patch": 24,
+  "PreReleaseTag": "alpha.16",
+...
+  "MajorMinorPatch": "1.4.24",
+  "SemVer": "1.4.24-alpha.16",
+...
+}
+```
+
+GitVersion outputs more information than what is shown above and may or may not be useful. Typically the `SemVer` field is the most useful and what is used to determine versions in the developer workflows in this guide. For simplicity, add `jq` to just get the `SemVer` field or use the `showvariable` option:
+
+```bash
+joe@dev ~/repo (develop) $ gitversion | jq -r .SemVer
+1.4.24-alpha.16
+joe@dev ~/repo (develop) $ gitversion -showvariable SemVer
+1.4.24-alpha.16
+```
+
+All of the variables that are output are explained in the [GitVersion docs](https://gitversion.net/docs/reference/variables). Here is a summary of the output above:
+
+| Value | Field           | Description                                                                             |
+|-------|-----------------|-----------------------------------------------------------------------------------------|
+| 1     | Major           | SemVer major version                                                                    |
+| 4     | Minor           | SemVer minor version                                                                    |
+| 24    | Patch           | SemVer patch version                                                                    |
+| alpha | PreReleaseLabel | Text identifier to delineate between production releases, and other prereleases         |
+| 16    | PreReleaseTag   | Prerelease tag, usually denotes the number of commits since the last production release |
+
+#### Release Labels
+
+For the Branching Convention associated with the sample `GitVersion.yml` file, the `PreReleaseLabel`s are as follows:
+
+| PreReleaseLabel   | Branch          | Release Type                |
+|-------------------|-----------------|-----------------------------|
+| alpha             | `develop`       | prerelease (unstable)       |
+| beta              | `release/**`    | prerelease (stable)         |
+| hotfix            | `hotfix/**`     | prerelease (stable bugfix)  |
+| (empty)           | `main`/`master` | production release (stable) | 
 
 ## Workflows
 
@@ -114,6 +166,10 @@ The GitHub CLI is very useful for interacting with GitHub actions and pull reque
 ### Preparing a Production/Stable Release
 
 ### Fixing a Bug in a Production Release
+
+### Creating an Intermediate Production Release
+
+https://stackoverflow.com/questions/69725913/gitflow-how-to-maintain-previous-releases
 
 ### Auto-updating the CSM Manifest with a[ny] Release
 
