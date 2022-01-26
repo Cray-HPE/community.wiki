@@ -91,6 +91,7 @@ merge-message-formats: {}
 The GitHub CLI is very useful for interacting with GitHub actions and pull requests from the command line. Developers can increase their productivity by reducing switching back and forth between their terminal and the GitHub web to do simple tasks.
 
 * [Main page](https://cli.github.com/) including installation instructions
+* [Manual](https://cli.github.com/manual/gh)
 
 ## Branching Convention
 
