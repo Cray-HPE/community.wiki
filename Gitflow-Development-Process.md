@@ -2,11 +2,11 @@
 
 Cray System Management (CSM) includes many individual components (e.g. microservices) that are released independently and rolled up into an overall CSM release through a [manifest](https://github.com/Cray-HPE/csm). CSM releases are long-lived, having a support window of many years. Therefore, individual CSM components need a development and release process that allows for new features to be added without interfering with support of previous component releases that are in use on customer systems.
 
-In CSM release 1.2.x and previous, CSM components were managed through a Github organization-wide set of CSM versioned release branches in each repository (`release/csm-1.0`, etc). These monolith branches required all components to release new versions for a new version of the overall CSM release. While this made it simpler to gather artifacts into CSM release-specific buckets, creating new versions of CSM components even if they have no changes is antithetical to [semantic versioning](https://semver.org), which is the _de facto_ versioning standard for CSM components and APIs. The "bumping" of versions required a non-trivial amount of developer time for no realizable gain in software functionality.
+In CSM release 1.2.x and previous, many CSM components were managed through a Github organization-wide set of CSM versioned release branches in each repository (`release/csm-1.0`, etc). These monolith branches required all components to release new versions for a new version of the overall CSM release. While this made it simpler to gather artifacts into CSM release-specific buckets, creating new versions of CSM components even if they have no changes is antithetical to [semantic versioning](https://semver.org), which is the _de facto_ versioning standard for CSM components and APIs. The "bumping" of versions required a non-trivial amount of developer time for no realizable gain in software functionality.
 
 ## Component-specific Development and Release
 
-To address the ability to support field releases as well as retain new feature velocity, CSM Technical Leadership has approved the practice of allowing CSM components to govern their own development and release workflows independent of overall CSM releases. This will allow CSM developers to maintain autonomy on a component-by-component (or repo-by-repo) basis. With CSM's manifest-driven approach, components are now able to release per their semantic differences (only) and include new component releases as determined by need.
+To address the ability to support field releases as well as retain new feature velocity, CSM Technical Leadership has approved the practice of allowing CSM components to govern their own development and release workflows independent of overall CSM releases. This will allow CSM developers to maintain autonomy on a component-by-component (or repo-by-repo) basis. With CSM's manifest-driven approach, components are now able to release per their semantic differences (only) and include new component releases as determined by feature introduction and bug resolution instead of overall CSM release cadence.
 
 ## Opt-in Workflow: git-flow
 
@@ -14,7 +14,9 @@ After reviewing several development workflows, [git-flow](https://nvie.com/posts
 
 While some repositories may benefit from transitioning to a git-flow model, each component should be evaluated for git-flow's usefulness to the development and release of the component. If git-flow is a good match, this document provides a guide for CSM contributors to work through  transitioning to and using git-flow for development, release, and support of components.
 
-The rest of this document assume you are familiar with git-flow and the branching, tagging, and overall workflow.
+The rest of this document assume you are familiar with git-flow and the branching, tagging, and overall workflow. See [the original blog post](https://nvie.com/posts/a-successful-git-branching-model/) for more information and the image of the workflow below.
+
+<img alt="Git-flow Branching Diagram" src="https://nvie.com/img/git-model@2x.png" width="540" />
 
 # Developer Guide
 
@@ -93,6 +95,26 @@ The GitHub CLI is very useful for interacting with GitHub actions and pull reque
 * [Main page](https://cli.github.com/) including installation instructions
 * [Manual](https://cli.github.com/manual/gh)
 
+## Versioning
+
 ## Branching Convention
 
-## Versioning
+## Workflows
+
+### Diagram
+
+### Adding a Feature/Fixing a Bug in a Future Release
+
+### Incrementing Versions for a Future Release
+
+### Preparing an Alpha Release
+
+### Preparing a Beta Release
+
+### Preparing a Production/Stable Release
+
+### Fixing a Bug in a Production Release
+
+### Auto-updating the CSM Manifest with a[ny] Release
+
+### Dealing with git-flow Merge Backs
