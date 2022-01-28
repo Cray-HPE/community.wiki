@@ -161,6 +161,9 @@ For a stable release (e.g. `1.4.24`), no prerelease information is present.
 
 ### Diagram
 
+![CSM Git-flow Workflow and Actions](https://github.com/Cray-HPE/community/blob/main/contributors/diagrams/CSM%20Gitflow.drawio.svg)
+
+
 ### GitHub Actions Workflow Support
 
 The following GitHub Actions workflows have been developed to support the git-flow developer workflow through the development, build, and release process. The workflow code is not fully reusable within the Cray-HPE GitHub organization and needs to be customized for each component. However, the overall workflow steps are reusable.
