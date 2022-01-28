@@ -6,15 +6,15 @@ In CSM release 1.2.x and previous, many CSM components were managed through a Gi
 
 ## Component-specific Development and Release
 
-To address the ability to support field releases as well as retain new feature velocity, CSM Technical Leadership has approved the practice of allowing CSM components to govern their own development and release workflows independent of overall CSM releases. This will allow CSM developers to maintain autonomy on a component-by-component (or repo-by-repo) basis. With CSM's manifest-driven approach, components are now able to release per their semantic differences (only) and include new component releases as determined by feature introduction and bug resolution instead of overall CSM release cadence.
+To address the ability to support field releases as well as maintain new feature velocity, CSM Technical Leadership has approved the practice of allowing CSM components to govern their own development and release workflows independent of overall CSM releases. This will allow CSM developers to maintain autonomy on a component-by-component (or repo-by-repo) basis. With CSM's manifest-driven approach, components are now able to release per their semantic differences (only) and include new component releases as determined by feature introduction and bug resolution instead of overall CSM release cadence.
 
 ## Opt-in Workflow: git-flow
 
-After reviewing several development workflows, [git-flow](https://nvie.com/posts/a-successful-git-branching-model/) appears to be a model that works well for CSM components. As CSM is open source software, it also makes sense to pursue a well-known workflow that contributors can educate themselves on through a public body of knowledge. git-flow has been in use since 2010 and is mature in its use, understanding, and supporting tools.
+After reviewing several development workflows, [git-flow](https://nvie.com/posts/a-successful-git-branching-model/) appears to be a model that works well for many CSM component repositories. As CSM is open source software, it also makes sense to pursue a well-known workflow that contributors can educate themselves on through a public body of knowledge. git-flow has been in use since 2010 and is mature in its use, understanding, and supporting tools.
 
 While some repositories may benefit from transitioning to a git-flow model, each component should be evaluated for git-flow's usefulness to the development and release of the component. If git-flow is a good match, this document provides a guide for CSM contributors to work through  transitioning to and using git-flow for development, release, and support of components.
 
-The rest of this document assume you are familiar with git-flow and the branching, tagging, and overall workflow. See [the original blog post](https://nvie.com/posts/a-successful-git-branching-model/) for more information and the image of the workflow below.
+The rest of this document assume you are familiar with git-flow and the branching, tagging, and overall workflow. See [the original blog post](https://nvie.com/posts/a-successful-git-branching-model/) for more information and refer to the image of the workflow below.
 
 <img alt="Git-flow Branching Diagram" src="https://nvie.com/img/git-model@2x.png" width="540" />
 
@@ -32,7 +32,7 @@ While not required, the `git flow` plugin is useful to provide short subcommands
   * Overview: https://jeffkreeftmeijer.com/git-flow/
   * Cheatsheet: https://danielkummer.github.io/git-flow-cheatsheet/
 
-**WARNING**: Since CSM repositories rely on pull requests in GitHub to introduce changes, the `git flow [...] finish` subcommand should be avoided since it merges feature/release/hotfix branches into _local_ develop and main/master branches, which generally cannot be pushed to directly. The `start` and `publish` branches are the most useful in a pull request environment. 
+**WARNING**: Since CSM repositories rely on pull requests in GitHub to introduce changes, the `git flow [...] finish` subcommand should be avoided since it merges feature/release/hotfix branches into _local_ develop and main/master branches, which generally cannot be pushed to directly. The `start`, `pull`, and `publish` branches are the most useful in a pull request environment. 
 
 ### GitVersion
 
@@ -59,8 +59,8 @@ Branching in the CSM environments using this workflow follow with the recommende
 * `main` (or `master`) as the production-ready release branch,
 * `develop` as the latest development changes for the "next release", where the next release is a minor version increment (this is configurable in GitVersion) from the latest production release,
 * `release/[X.Y.Z]` branches for upcoming (beta) releases that are ready for final testing and/or hardening,
-* `feature[s]/...` branches for new features, or upcoming bug fixes that are not critical patches,
-* `hotfix/...` branches for critical fixes to production releases
+* `feature[s]/...` branches for new features, or upcoming bug fixes that are not critical patches, generally an issue number is recommended (e.g. `feature/CASMFEAT-1234),
+* `hotfix/[X.Y.Z]` branches for critical fixes to production releases.
 
 Historic CSM monolith release branches (e.g. `release/csm-1.0`) should be ignored in the git-flow workflow. Backports and hotfixes to these branches should continue with the workflows associated with these branches.
 
@@ -105,7 +105,7 @@ Other branches such as `support` and `pull-request` are GitVersion defaults and 
 
 ## Versioning
 
-This guide will assume that GitVersion is being used in the repository. After installing the `gitversion` CLI tool, either run the `gitversion init` utility to set up the configuration file, or use the file from above (recommended).
+This guide will assume that GitVersion is being used in the repository. After installing the `gitversion` CLI tool, either run the `gitversion init` utility to set up the configuration file, or use the file from above (recommended). GitVersion is highly configurable and it is recommended to use the example file given in the previous section to start.
 
 ### Get the version
 
@@ -125,7 +125,7 @@ joe@dev ~/repo (develop) $ gitversion
 }
 ```
 
-GitVersion outputs more information than what is shown above and may or may not be useful. Typically the `SemVer` field is the most useful and what is used to determine versions in the developer workflows in this guide. For simplicity, add `jq` to just get the `SemVer` field or use the `showvariable` option:
+GitVersion outputs more information than what is shown above that may or may not be useful. All of the variables that are output are explained in the [GitVersion docs](https://gitversion.net/docs/reference/variables). Typically the `SemVer` field is the most useful and determines versions in the developer workflows in this guide. For simplicity, add `jq` to just get the `SemVer` field or use the `showvariable` option:
 
 ```bash
 joe@dev ~/repo (develop) $ gitversion | jq -r .SemVer
@@ -134,7 +134,7 @@ joe@dev ~/repo (develop) $ gitversion -showvariable SemVer
 1.4.24-alpha.16
 ```
 
-All of the variables that are output are explained in the [GitVersion docs](https://gitversion.net/docs/reference/variables). Here is a summary of the output above:
+Here is a summary of the output above:
 
 | Value | Field           | Description                                                                             |
 |-------|-----------------|-----------------------------------------------------------------------------------------|
@@ -151,9 +151,9 @@ For the Branching Convention associated with the sample `GitVersion.yml` file, t
 | PreReleaseLabel   | Branch          | Release Type                | Example          |
 |-------------------|-----------------|-----------------------------|------------------|
 | alpha             | `develop`       | prerelease (unstable)       | 1.4.24-alpha.16  |
-| beta              | `release/**`    | prerelease (stable)         | 1.4.24-beta.16   |
-| hotfix            | `hotfix/**`     | prerelease (stable bugfix)  | 1.4.24-hotfix.16 |
-| (empty)           | `main`/`master` | production release (stable) | 1.4.24           |
+| beta              | `release/**`    | prerelease (stable)         | 1.5.0-beta.11    |
+| hotfix            | `hotfix/**`     | prerelease (stable bugfix)  | 2.1.24-hotfix.4  |
+| (empty)           | `main`/`master` | production release (stable) | 1.6.0            |
 
 For a stable release (e.g. `1.4.24`), no prerelease information is present.
 
