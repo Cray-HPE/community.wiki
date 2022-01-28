@@ -161,6 +161,17 @@ For a stable release (e.g. `1.4.24`), no prerelease information is present.
 
 ### Diagram
 
+### GitHub Actions Workflow Support
+
+The following GitHub Actions workflows have been developed to support the git-flow developer workflow through the development, build, and release process. The workflow code is not fully reusable within the Cray-HPE GitHub organization and needs to be customized for each component. However, the overall workflow steps are reusable.
+
+The following workflows have been added as a proof-of-concept to the [Cray-HPE/cray-product-catalog](https://github.com/Cray-HPE/cray-product-catalog/actions) repository:
+
+* [Build Artifacts](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/build-artifacts.yml) - Build the Docker image, Helm Charts, Python modules, etc for the component
+* [Changelog Checker](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/changelog-checker.yml) - Check pull requests for modified changelogs, ensuring that release managers understand the changes being made to the component
+* [Add Artifact Info to PR](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/pr-artifacts.yml)
+
+
 ### Adding a Feature/Fixing a Bug in a Future Release
 
 ### Incrementing Versions for a Future Release
