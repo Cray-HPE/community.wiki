@@ -59,7 +59,7 @@ Branching in the CSM environments using this workflow follow with the recommende
 * `main` (or `master`) as the production-ready release branch,
 * `develop` as the latest development changes for the "next release", where the next release is a minor version increment (this is configurable in GitVersion) from the latest production release,
 * `release/[X.Y.Z]` branches for upcoming (beta) releases that are ready for final testing and/or hardening,
-* `feature[s]/...` branches for new features, or upcoming bug fixes that are not critical patches, generally an issue number is recommended (e.g. `feature/CASMFEAT-1234),
+* `feature/...` branches for new features, or upcoming bug fixes that are not critical patches, generally an issue number is recommended (e.g. `feature/CASMFEAT-1234),
 * `hotfix/[X.Y.Z]` branches for critical fixes to production releases.
 
 Historic CSM monolith release branches (e.g. `release/csm-1.0`) should be ignored in the git-flow workflow. Backports and hotfixes to these branches should continue with the workflows associated with these branches.
