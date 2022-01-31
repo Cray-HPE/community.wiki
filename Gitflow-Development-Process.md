@@ -20,8 +20,10 @@ The rest of this document assume you are familiar with git-flow and the branchin
 
 # Developer Guide
 
+<a name="developer-environment"></a>
 ## Developer Environment
 
+<a name="developer-environment-git-flow-plugin"></a>
 ### `git flow` Plugin
 
 While not required, the `git flow` plugin is useful to provide short subcommands to create and publish git-flow branches.
@@ -34,6 +36,7 @@ While not required, the `git flow` plugin is useful to provide short subcommands
 
 **WARNING**: Since CSM repositories rely on pull requests in GitHub to introduce changes, the `git flow [...] finish` subcommand should be avoided since it merges feature/release/hotfix branches into _local_ develop and main/master branches, which generally cannot be pushed to directly. The `start`, `pull`, and `publish` branches are the most useful in a pull request environment. 
 
+<a name="developer-environment-gitversion"></a>
 ### GitVersion
 
 GitVersion is an open-source project that aims to simplify the process of code versioning based on [SemVer](https://semver.org) and git-flow and has all kind of integrations with different build systems. With just a config file in the repository, it autogenerates versions by inferring the branching model and parsing `git` commit and tagging history.
@@ -45,6 +48,7 @@ GitVersion is an open-source project that aims to simplify the process of code v
 
 GitVersion is optional if a component has its own custom means of determining versions. See the "Branch Conventions" section for how GitVersion relates to git-flow branches.
 
+<a name="developer-environment-github-cli"></a>
 ### GitHub CLI
 
 The GitHub CLI is very useful for interacting with GitHub actions and pull requests from the command line. Developers can increase their productivity by reducing switching back and forth between their terminal and the GitHub web to do simple tasks.
@@ -52,6 +56,7 @@ The GitHub CLI is very useful for interacting with GitHub actions and pull reque
 * [Main page](https://cli.github.com/) including installation instructions
 * [Manual](https://cli.github.com/manual/gh)
 
+<a name="branch-conventions"></a>
 ## Branch Conventions
 
 Branching in the CSM environments using this workflow follow with the recommended git-flow naming conventions:
@@ -103,10 +108,12 @@ merge-message-formats: {}
 
 Other branches such as `support` and `pull-request` are GitVersion defaults and may or may not be used.
 
+<a name="versioning"></a>
 ## Versioning
 
 This guide will assume that GitVersion is being used in the repository. After installing the `gitversion` CLI tool, either run the `gitversion init` utility to set up the configuration file, or use the file from above (recommended). GitVersion is highly configurable and it is recommended to use the example file given in the previous section to start.
 
+<a name="versioning-get-version"></a>
 ### Get the version
 
 Run `gitversion` with no options to get full JSON versioning output:
@@ -159,6 +166,11 @@ For a stable release (e.g. `1.4.24`), no prerelease information is present.
 
 ## Workflows
 
+The following sections show the git-flow workflows that add new features, fix code deficiencies, and prepare various code milestones for releases. Each section explains how to achieve the goal of the section with CLI commands and examples from the cray-product-catalog repository.
+
+Git-flow workflow examples will utilize the CLI tools referenced in the [Developer Environment](#developer-environment) section, screenshots from the GitHub web (when applicable), and the GitHub actions that exist in the repository that automate some of the processes.
+
+<a name="workflows-diagram"></a>
 ### Diagram
 
 ![CSM Git-flow Workflow and Actions](https://github.com/Cray-HPE/community/blob/main/contributors/diagrams/CSM%20Gitflow.drawio.svg)
