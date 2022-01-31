@@ -166,6 +166,7 @@ For the Branching Convention associated with the sample `GitVersion.yml` file, t
 
 For a stable release (e.g. `1.4.24`), no prerelease information is present.
 
+<a name="keep-a-changelog"></a>
 ### Keep A Changelog
 
 This developer guide assumes that the repository has its own `CHANGELOG.md` file, and that the file follows the [Keep A Changelog](https://keepachangelog.com) format. Automated processes assume this file is in this format in order to produce release notes that are made available to CSM release management. By keeping a changelog and making updates to it as the changes are made, it makes it easier for release managers to make proper decisions on when and why to include a new component, and helps other developers who may be integrating with the component apprised of the differences between versions.
@@ -257,7 +258,7 @@ These workflows are denoted in the diagram above, and will be referenced in the 
     ```
 
 **Procedure**:
-1. Create a feature branch. Typically the name of the branch describes the feature/bugfix or references a issue ticket
+1. Create a feature branch. Typically the name of the branch describes the feature/bugfix or references a issue ticket.
     ```bash
     joe@dev ~/repo (develop) $ git flow feature start CASMFEAT-1234
     Switched to a new branch 'feature/CASMFEAT-1234'
@@ -270,8 +271,73 @@ These workflows are denoted in the diagram above, and will be referenced in the 
     
          git flow feature finish CASMFEAT-1234
     ```
-1. Make the changes necessary to the code base.
-1. 
+1. Make the changes necessary to the code base. Don't forget to update the `CHANGELOG.md` file!
+    ```bash
+    joe@dev ~/repo (feature/CASMFEAT-1234) $ git status
+    On branch feature/CASMFEAT-1234
+    Changes not staged for commit:
+      (use "git add <file>..." to update what will be committed)
+      (use "git restore <file>..." to discard changes in working directory)
+          modified:   CHANGELOG.md
+          modified:   README.md
+    joe@dev ~/repo (feature/CASMFEAT-1234) $ git diff CHANGELOG.md
+    diff --git a/CHANGELOG.md b/CHANGELOG.md
+    index f9a2024..90a3714 100644
+    --- a/CHANGELOG.md
+    +++ b/CHANGELOG.md
+    @@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+
+    ## [Unreleased]
+    
+    +### Added
+    +- Added reference to Keep a Changelog format to README file
+    +
+    +### Removed
+    - Remove redundant license/copyright info from README
+    
+    ## [1.4.23] - 2022-01-27
+    ```
+1. Commit the changes and push them up to the remote.
+    ```bash
+    joe@dev ~/repo (feature/CASMFEAT-1234) $ git add -u
+
+    joe@dev ~/repo (feature/CASMFEAT-1234) $ git commit -m "CASMFEAT-1234: update README to reference LICENSE FILE"
+    [feature/CASMFEAT-1234 4f702e6] CASMFEAT-1234: update README to reference LICENSE FILE
+     2 files changed, 6 insertions(+), 1 deletion(-)
+
+    joe@dev ~/repo (feature/CASMFEAT-1234) $ git flow feature publish CASMFEAT-1234
+    Enumerating objects: 7, done.
+    Counting objects: 100% (7/7), done.
+    Delta compression using up to 16 threads
+    Compressing objects: 100% (4/4), done.
+    Writing objects: 100% (4/4), 1.17 KiB | 398.00 KiB/s, done.
+    Total 4 (delta 3), reused 0 (delta 0), pack-reused 0
+    remote: Resolving deltas: 100% (3/3), completed with 3 local objects.
+    remote:
+    remote: Create a pull request for 'feature/CASMFEAT-1234' on GitHub by visiting:
+    remote:      https://github.com/Cray-HPE/cray-product-catalog/pull/new/feature/CASMFEAT-1234
+    remote:
+    To github.com:Cray-HPE/cray-product-catalog.git
+     * [new branch]      feature/CASMFEAT-1234 -> feature/CASMFEAT-1234
+    Already on 'feature/CASMFEAT-1234'
+    Your branch is up to date with 'origin/feature/CASMFEAT-1234'.
+    
+    Summary of actions:
+    - A new remote branch 'feature/CASMFEAT-1234' was created
+    - The local branch 'feature/CASMFEAT-1234' was configured to track the remote branch
+    - You are now on branch 'feature/CASMFEAT-1234'
+    ```
+1. Create a pull request using the URL in the remote output above in a web browser, or use the GitHub CLI.
+    ```bash
+    joe@dev ~/repo (feature/CASMFEAT-1234) $ gh pr create --assignee @me --base develop --title "CASMFEAT-1234: Update License Text in READM
+E"
+    
+    Creating pull request for feature/CASMFEAT-1234 into develop in Cray-HPE/cray-product-catalog
+    
+    ? Body <Received>
+    ? What's next? Submit
+    https://github.com/Cray-HPE/cray-product-catalog/pull/89
+    ```
 
 ### Incrementing Versions for a Future Release
 
