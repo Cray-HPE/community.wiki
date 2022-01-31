@@ -168,26 +168,32 @@ For a stable release (e.g. `1.4.24`), no prerelease information is present.
 
 The following sections show the git-flow workflows that add new features, fix code deficiencies, and prepare various code milestones for releases. Each section explains how to achieve the goal of the section with CLI commands and examples from the cray-product-catalog repository.
 
-Git-flow workflow examples will utilize the CLI tools referenced in the [Developer Environment](#developer-environment) section, screenshots from the GitHub web (when applicable), and the GitHub actions that exist in the repository that automate some of the processes.
+Git-flow workflow examples will utilize the CLI tools referenced in the [Developer Environment](#developer-environment) section, screenshots from the GitHub web (when applicable), and the GitHub Actions that exist in the repository that automate some of the processes.
 
-<a name="workflows-diagram"></a>
-### Diagram
+<a name="workflows-csm-diagram"></a>
+### CSM-specific Workflow Diagram
+
+Below is a diagram based on the original git-flow workflow, but it includes specific instructions and GitHub Actions in place to help developers contribute and release their component.
+
+* Text in black are basic `git` commands used by the developer
+* Text in red are GitHub Actions workflows that are done on behalf of and as a result of actions by the developer and are summarized in [GitHub Actions Workflow Support](#workflows-github-actions).
 
 ![CSM Git-flow Workflow and Actions](https://github.com/Cray-HPE/community/blob/main/contributors/diagrams/CSM%20Gitflow.drawio.svg)
 
 
+<a name="workflows-github-actions"></a>
 ### GitHub Actions Workflow Support
 
 The following GitHub Actions workflows have been developed to support the git-flow developer workflow through the development, build, and release process. The workflow code is not fully reusable within the Cray-HPE GitHub organization and needs to be customized for each component. However, the overall workflow steps are reusable.
 
-The following workflows have been added as a proof-of-concept to the [Cray-HPE/cray-product-catalog](https://github.com/Cray-HPE/cray-product-catalog/actions) repository:
+The following workflows have been added to the [Cray-HPE/cray-product-catalog](https://github.com/Cray-HPE/cray-product-catalog/actions) repository and will propagate to other repositories as each converts to a git-flow methodology:
 
-* [Build Artifacts](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/build-artifacts.yml) - Build the Docker image, Helm Charts, Python modules, etc for the component
+* [Build Artifacts](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/build-artifacts.yml) - Build the Docker image, Helm Charts, Python modules, etc for the component,
 * [Changelog Checker](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/changelog-checker.yml) - Check pull requests for modified changelogs, ensuring that release managers understand the changes being made to the component,
-* [Add Artifact Information to PR](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/pr-artifacts.yml) - Add artifact download links and deploy scripts to commits that are present in a given PR,
-* [Create Release](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/create-release.yml) - Build artifacts for a tagged commit (where the tag has a `v` prefix and SemVer-compatible suffix) and create a GitHub release or prerelease denoting the changes,
-* [Update CSM Manifest](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/update-csm-manifest.yml) - Update the CSM manifest and create a pull request using a release or prerelease version of a Helm Chart.
-* [Gitflow Merge Back](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/gitflow-mergeback.yml) - Create a PR from the `master` branch back to develop when a PR has been merged to master (from a release or hotfix branch) as per the official git-flow workflow.
+* [Add Artifact Information to PR](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/pr-artifacts.yml) - Add artifact download links and deploy scripts to commits that are present in a given PR (if artifacts are directly deployable),
+* [Create Release](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/create-release.yml) - Build artifacts for a tagged commit (where the tag has a `v` prefix and SemVer-compatible version) and create a GitHub release or prerelease denoting the changes,
+* [Update CSM Manifest](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/update-csm-manifest.yml) - Update the CSM manifest (if the component is directly referenced) and create a pull request using a release or prerelease version of a Helm Chart.
+* [Gitflow Merge Back](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/gitflow-mergeback.yml) - Autogenerate a PR from the `master` (or `main`) branch back to develop when a PR has been merged to `master` (or `main`) from a release or hotfix branch as per the official git-flow workflow.
 
 These workflows are denoted in the diagram above, and will be referenced in the developer workflows discussed below.
 
