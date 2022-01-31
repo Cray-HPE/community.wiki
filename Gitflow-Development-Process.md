@@ -23,6 +23,8 @@ The rest of this document assume you are familiar with git-flow and the branchin
 <a name="developer-environment"></a>
 ## Developer Environment
 
+The following tools are not required to follow a git-flow workflow, but will greatly enhance the experience. This guide will assume all of them are installed. They are all available for Mac, Windows, and Linux environments.
+
 <a name="developer-environment-git-flow-plugin"></a>
 ### `git flow` Plugin
 
@@ -164,6 +166,49 @@ For the Branching Convention associated with the sample `GitVersion.yml` file, t
 
 For a stable release (e.g. `1.4.24`), no prerelease information is present.
 
+### Keep A Changelog
+
+This developer guide assumes that the repository has its own `CHANGELOG.md` file, and that the file follows the [Keep A Changelog](https://keepachangelog.com) format. Automated processes assume this file is in this format in order to produce release notes that are made available to CSM release management. By keeping a changelog and making updates to it as the changes are made, it makes it easier for release managers to make proper decisions on when and why to include a new component, and helps other developers who may be integrating with the component apprised of the differences between versions.
+
+The format is very simple. Unreleased changes go at the top, with released (or prereleased) changes following in order. Each section has one or more of the following subsections: `Added`, `Changed`, or `Removed` which are filled out as appropriate. Here is the basic structure:
+
+```
+# Changelog
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Changed
+- Changed some thingy to the new thingy (CASMFEAT-1234)
+
+## [1.0.0] - 2021-07-28
+### Added
+- Entries for new stuff
+- Go here
+- You can even take credit for your own changes by @'ing yourself: @rkleinman-hpe
+
+### Changed
+- Changed stuff
+- Goes here
+- And don't forget to reference an issue ticket like CASMFEAT-456, if relevant
+
+### Removed
+- Notes about removed stuff
+- Go here
+- But don't just copy git commit messages here
+- People who want to know if they should take the changes are the audience
+
+## [0.3.0] - 2020-07-28
+### Added
+- You get the idea.
+...
+```
+
+**NOTE** that the supporting [Changelog Checker GitHub Action](#workflows-github-actions) will fail if a pull request does not contain a modified changelog file.
+
 ## Workflows
 
 The following sections show the git-flow workflows that add new features, fix code deficiencies, and prepare various code milestones for releases. Each section explains how to achieve the goal of the section with CLI commands and examples from the cray-product-catalog repository.
@@ -198,6 +243,35 @@ The following workflows have been added to the [Cray-HPE/cray-product-catalog](h
 These workflows are denoted in the diagram above, and will be referenced in the developer workflows discussed below.
 
 ### Adding a Feature/Fixing a Bug in a Future Release
+
+**Used when:** Adding a major, minor, or patch-level feature or fix to a future component release
+
+**Prerequisties**:
+1. The develop branch is available and up-to-date in the local repository.
+    ```bash
+    joe@dev ~/repo (master) $ git checkout develop
+    Switched to branch 'develop'
+    Your branch is up to date with 'origin/develop'.
+    joe@dev ~/repo (develop) $ git pull
+    Already up to date.
+    ```
+
+**Procedure**:
+1. Create a feature branch. Typically the name of the branch describes the feature/bugfix or references a issue ticket
+    ```bash
+    joe@dev ~/repo (develop) $ git flow feature start CASMFEAT-1234
+    Switched to a new branch 'feature/CASMFEAT-1234'
+    
+    Summary of actions:
+    - A new branch 'feature/CASMFEAT-1234' was created, based on 'develop'
+    - You are now on branch 'feature/CASMFEAT-1234'
+    
+    Now, start committing on your feature. When done, use:
+    
+         git flow feature finish CASMFEAT-1234
+    ```
+1. Make the changes necessary to the code base.
+1. 
 
 ### Incrementing Versions for a Future Release
 
