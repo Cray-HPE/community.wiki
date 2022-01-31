@@ -258,7 +258,7 @@ These workflows are denoted in the diagram above, and will be referenced in the 
     ```
 
 **Procedure**:
-1. Create a feature branch. Typically the name of the branch describes the feature/bugfix or references a issue ticket.
+1. Create a feature branch. Typically the name of the branch describes the feature/bugfix or references an issue number. git-flow conventions lump features and bugfixes of this type in to a branch name of `feature` only.
     ```bash
     joe@dev ~/repo (develop) $ git flow feature start CASMFEAT-1234
     Switched to a new branch 'feature/CASMFEAT-1234'
@@ -329,14 +329,37 @@ These workflows are denoted in the diagram above, and will be referenced in the 
     ```
 1. Create a pull request using the URL in the remote output above in a web browser, or use the GitHub CLI.
     ```bash
-    joe@dev ~/repo (feature/CASMFEAT-1234) $ gh pr create --assignee @me --base develop --title "CASMFEAT-1234: Update License Text in READM
-E"
+    joe@dev ~/repo (feature/CASMFEAT-1234) $ gh pr create --assignee @me --base develop --title "CASMFEAT-1234: Update License Text in README"
     
     Creating pull request for feature/CASMFEAT-1234 into develop in Cray-HPE/cray-product-catalog
     
     ? Body <Received>
     ? What's next? Submit
     https://github.com/Cray-HPE/cray-product-catalog/pull/89
+    ```
+1. Note that `gitversion` has computed version this commit using the branch name and the number of commits since the branch was created. This version will be used to generate artifacts.
+    ```bash
+    joe@dev ~/repo (feature/CASMFEAT-1234) $ gitversion -showvariable SemVer
+    1.4.24-CASMFEAT-1234.1
+   ```
+1. When this branch was pushed, the "Build Artifacts" GitHub Actions workflow was triggered. You can view the results of this action by:
+  * Navigating to the "Actions" tab in the repository web interface, click on "Build Artifacts" workflow link on the left sidebar, and then click on the workflow run for the `CASMFEAT-1234` branch, or
+  *  Use the GitHub CLI with `gh run list --workflow build-artifacts.yml` and view the logs of the workflow with `gh run view <workflow id>` where the workflow id is selected from the `gh run list` command. PROTIP: You can also use `gh run watch` to view all workflows that are currently running in your terminal.
+  * Navigate to the pull request in the web interface and find the commit used to create the pull request. A bot has included a comment that references the artifacts, and in this case, a script to deploy the artifacts (shown minimized below). The bot did this using the "Add artifact information to PR" GitHub Action in this repository. Follow the links in the comment to view the artifacts on Artifactory and copy paste the script to a test system to get started using them. Sweet! 
+  ![Build Artifacts PR Comment](https://github.com/Cray-HPE/community/blob/main/contributors/diagrams/pr-comment.png)
+7. When the pull request is ready to merge, go ahead and do so in the web interface or use `gh pr merge` with the CLI.
+8. The feature branch can now be removed, and you can verify the commit exists in the git log.
+    ```bash
+    joe@dev ~/repo (feature/CASMFEAT-1234) $ git checkout develop
+    joe@dev ~/repo (develop) $ git branch -d feature/CASMFEAT-1234
+    joe@dev ~/repo (develop) $ git pull
+    joe@dev ~/repo (develop) $ git log --oneline --graph -3 | cat
+    *   b743cc3 Merge pull request #89 from Cray-HPE/feature/CASMFEAT-1234
+    |\ 
+    | * 4f702e6 CASMFEAT-1234: update README to reference LICENSE FILE
+    |/
+    *   36caabf Merge pull request #88 from rkleinman-hpe/develop
+    |\
     ```
 
 ### Incrementing Versions for a Future Release
