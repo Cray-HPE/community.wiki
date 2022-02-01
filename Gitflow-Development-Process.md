@@ -146,6 +146,13 @@ joe@dev ~/repo (develop) $ gitversion -showvariable SemVer
 1.4.24-alpha.16
 ```
 
+You may find it handy to just alias this in your shell's rc file. For instance (in in the workflow examples below):
+```bash
+joe@dev ~/repo (develop) $ alias semver='gitversion -showvariable SemVer'
+joe@dev ~/repo (develop) $ semver
+1.4.24-alpha.16
+```
+
 Here is a summary of the output above:
 
 | Value | Field           | Description                                                                             |
@@ -251,7 +258,9 @@ These workflows are denoted in the diagram above, and will be referenced in the 
 
 **Used when:** Adding a major, minor, or patch-level feature or fix to a future component release
 
-**Prerequisties**:
+**Diagram**: This workflow is represented by the magenta circles on the top left of the [CSM-specific Workflow Diagram](#workflows-csm-diagram).
+
+**Prerequisites**:
 1. The develop branch is available and up-to-date in the local repository.
     ```bash
     joe@dev ~/repo (master) $ git checkout develop
@@ -347,7 +356,7 @@ These workflows are denoted in the diagram above, and will be referenced in the 
     1.4.24-CASMFEAT-1234.1
    ```
 1. When this branch was pushed, the "Build Artifacts" GitHub Actions workflow was triggered. You can view the results of this action by:
-  * Navigating to the "Actions" tab in the repository web interface, click on "Build Artifacts" workflow link on the left sidebar, and then click on the workflow run for the `CASMFEAT-1234` branch, or
+  * Navigating to the "Actions" tab in the repository web interface, click on the "Build Artifacts" workflow link on the left sidebar, and then click on the workflow run for the `CASMFEAT-1234` branch, or
   *  Use the GitHub CLI with `gh run list --workflow build-artifacts.yml` and view the logs of the workflow with `gh run view <workflow id>` where the workflow id is selected from the `gh run list` command. PROTIP: You can also use `gh run watch` to view all workflows that are currently running in your terminal.
   * Navigate to the pull request in the web interface and find the commit used to create the pull request. A bot has included a comment that references the artifacts, and in this case, a script to deploy the artifacts (shown minimized below). The bot did this using the "Add artifact information to PR" GitHub Action in this repository. Follow the links in the comment to view the artifacts on Artifactory and copy paste the script to a test system to get started using them. Sweet! 
   ![Build Artifacts PR Comment](https://github.com/Cray-HPE/community/blob/main/contributors/diagrams/pr-comment.png)
@@ -363,7 +372,6 @@ These workflows are denoted in the diagram above, and will be referenced in the 
     | * 4f702e6 CASMFEAT-1234: update README to reference LICENSE FILE
     |/
     *   36caabf Merge pull request #88 from rkleinman-hpe/develop
-    |\
     ```
 
 <a name="workflows-download-artifacts"></a>
@@ -373,7 +381,7 @@ Using the GitHub CLI, you can download the artifacts built by the _Build Artifac
 
 **Used when:** You would like to inspect artifacts locally in your terminal without downloading them through web links.
 
-**Prerequisties**:
+**Prerequisites**:
 1. The repository is available and the branch is checked out and up-to-date in the local repository.
 
 **Procedure**:
@@ -431,7 +439,7 @@ Finally, GitVersion assumes you know what you are doing when you create a releas
 
 **Used when:** You would like to control the version of the next release different than the automatic versioning provided by `GitVersion`.
 
-**Prerequisties**:
+**Prerequisites**:
 1. The repository is available and a feature branch is checked out and up-to-date in the local repository.
     ```bash
     joe@dev ~/repo (develop) $ git flow feature start demo-increment
@@ -470,7 +478,84 @@ Finally, GitVersion assumes you know what you are doing when you create a releas
     ```
 1. When this commit is merged to the `develop` branch, the version there will be incremented as well.
 
-### Preparing an Alpha Release
+<a name="workflows-alpha-prerelease"></a>
+### Preparing an Alpha Prerelease
+
+**Used when:** You would like to release an "alpha" version of software, which resides on the `develop` branch.
+
+**Diagram**: This workflow is represented by the yellow circles on the left half of the [CSM-specific Workflow Diagram](#workflows-csm-diagram). As alpha prereleases are not considered common, the full workflow is not represented in the diagram, but the steps to create an alpha prerelease are shown below.
+
+**Prerequisites**:
+1. The develop branch is available and up-to-date in the local repository.
+    ```bash
+    joe@dev ~/repo (master) $ git checkout develop
+    Switched to branch 'develop'
+    Your branch is up to date with 'origin/develop'.
+    joe@dev ~/repo (develop) $ git pull
+    Already up to date.
+    ```
+
+**Procedure**:
+1. Note the version provided by GitVersion on the develop branch. This will be the version of the alpha prerelease.
+    ```bash
+    joe@dev ~/repo (develop) $ gitversion -showvariable SemVer
+    1.5.0-alpha.166
+    ```
+1. Tag the commit with the value of the `gitversion` output in the previous step.
+    ```bash
+    joe@dev ~/repo (develop) $ git tag v$(gitversion -showvariable SemVer) && git push origin v$(gitversion -showvariable SemVer)
+    Total 0 (delta 0), reused 0 (delta 0), pack-reused 0
+    To github.com:Cray-HPE/cray-product-catalog.git
+     * [new tag]         v1.5.0-alpha.166 -> v1.5.0-alpha.166
+    ```
+1. To watch the _Create Release_ workflow from your terminal, use the GitHub CLI and select the workflow run for the `v1.5.0-alpha.166` tag
+    ```bash
+    joe@dev ~/repo (develop) $ gh run watch
+    ? Select a workflow run  [Use arrows to move, type to filter]
+    > * Update changelog for README modifications, Create Release (v1.5.0-alpha.166) 1m11s ago
+      * Update changelog for README modifications, Build Artifacts (develop) 2m30s ago
+    
+    ...
+    
+    ✓ Run Create Release (1780442186) completed with 'success'
+    ```
+   or navigate to the "Actions" tab in the repository web interface, click on the "Create Release" workflow link on the left sidebar, and then click on the workflow run for the specific tag.
+4. To download artifacts from the build of this alpha prerelease, checkout the tag in the repo, and use the GitHub CLI to download artifacts as in the [Download Artifacts from a Build](#workflows-download-artifacts) workflow.
+    ```bash
+    joe@dev ~/repo (develop) $ git checkout v$(gitversion -showvariable SemVer)
+    Note: switching to 'v1.5.0-alpha.166'.
+    
+    joe@dev ~/repo (tags/v1.5.0-alpha.166) $ gh run download -n artifacts.json -D artifacts
+    joe@dev ~/repo (tags/v1.5.0-alpha.166) $ jq -r . artifacts/artifacts.json
+    {
+      "IMAGE": "cray-product-catalog-update:1.5.0-alpha.166.20220201200436.f930cec",
+      "IMAGE_TAG": "1.5.0-alpha.166.20220201200436.f930cec",
+      ...
+    }
+    ```
+    You can also download the `artifacts.json` file specifically from the GitHub release itself, which is the same as the previously downloaded file from the workflow:
+    ```bash
+    joe@dev ~/repo (tags/v1.5.0-alpha.166) $ gh release download v$(gitversion -showvariable SemVer) -p artifacts.json
+    joe@dev ~/repo (tags/v1.5.0-alpha.166) $ diff -s artifacts.json artifacts/artifacts.json
+    Files artifacts.json and artifacts/artifacts.json are identical
+    ```
+5. To view the GitHub prerelease, click on "Releases" in the right sidebar of the repository "Code" tab on GitHub, or view it with the CLI:
+    ```bash
+    joe@dev ~/repo (tags/v1.5.0-alpha.166) $ gh release view v$(gitversion -showvariable SemVer)
+    title:	v1.5.0-alpha.166
+    tag:	v1.5.0-alpha.166
+    draft:	false
+    prerelease:	true
+    author:	github-actions[bot]
+    created:	2022-02-01T20:03:00Z
+    published:	2022-02-01T20:08:10Z
+    url:	https://github.com/Cray-HPE/cray-product-catalog/releases/tag/v1.5.0-alpha.166
+    asset:	artifacts.json
+    --
+    ...
+    ```
+
+![Alpha Prelease on GitHub Web](https://github.com/Cray-HPE/community/blob/main/contributors/diagrams/alpha-prerelease.png)
 
 ### Preparing a Beta Release
 
