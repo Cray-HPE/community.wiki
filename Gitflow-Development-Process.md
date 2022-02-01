@@ -155,33 +155,33 @@ joe@dev ~/repo (develop) $ semver
 
 Here is a summary of the output above:
 
-| Value | Field           | Description                                                                             |
-|-------|-----------------|-----------------------------------------------------------------------------------------|
-| 1     | Major           | SemVer major version                                                                    |
-| 4     | Minor           | SemVer minor version                                                                    |
-| 24    | Patch           | SemVer patch version                                                                    |
-| alpha | PreReleaseLabel | Text identifier to delineate between production releases, and other prereleases         |
-| 16    | PreReleaseTag   | Prerelease tag, usually denotes the number of commits since the last production release |
+| Value | Field           | Description                                                                              |
+|-------|-----------------|------------------------------------------------------------------------------------------|
+| 1     | Major           | SemVer major version                                                                     |
+| 4     | Minor           | SemVer minor version                                                                     |
+| 24    | Patch           | SemVer patch version                                                                     |
+| alpha | PreReleaseLabel | Text identifier to delineate between production releases, and other pre-releases         |
+| 16    | PreReleaseTag   | Pre-release tag, usually denotes the number of commits since the last production release |
 
 #### Release Labels
 
 For the Branching Convention associated with the sample `GitVersion.yml` file, the `PreReleaseLabel`s are as follows:
 
-| PreReleaseLabel   | Branch          | Release Type                | Example          |
-|-------------------|-----------------|-----------------------------|------------------|
-| alpha             | `develop`       | prerelease (unstable)       | 1.4.24-alpha.16  |
-| beta              | `release/**`    | prerelease (stable)         | 1.5.0-beta.11    |
-| hotfix            | `hotfix/**`     | prerelease (stable bugfix)  | 2.1.24-hotfix.4  |
-| (empty)           | `main`/`master` | production release (stable) | 1.6.0            |
+| PreReleaseLabel   | Branch          | Release Type                 | Example          |
+|-------------------|-----------------|------------------------------|------------------|
+| alpha             | `develop`       | pre-release (unstable)       | 1.4.24-alpha.16  |
+| beta              | `release/**`    | pre-release (stable)         | 1.5.0-beta.11    |
+| hotfix            | `hotfix/**`     | pre-release (stable bugfix)  | 2.1.24-hotfix.4  |
+| (empty)           | `main`/`master` | production release (stable)  | 1.6.0            |
 
-For a stable release (e.g. `1.4.24`), no prerelease information is present.
+For a stable release (e.g. `1.4.24`), no pre-release information is present.
 
 <a name="keep-a-changelog"></a>
 ### Keep A Changelog
 
 This developer guide assumes that the repository has its own `CHANGELOG.md` file, and that the file follows the [Keep A Changelog](https://keepachangelog.com) format. Automated processes assume this file is in this format in order to produce release notes that are made available to CSM release management. By keeping a changelog and making updates to it as the changes are made, it makes it easier for release managers to make proper decisions on when and why to include a new component, and helps other developers who may be integrating with the component apprised of the differences between versions.
 
-The format is very simple. Unreleased changes go at the top, with released (or prereleased) changes following in order. Each section has one or more of the following subsections: `Added`, `Changed`, or `Removed` which are filled out as appropriate. Here is the basic structure:
+The format is very simple. Unreleased changes go at the top, with released (or pre-released) changes following in order. Each section has one or more of the following subsections: `Added`, `Changed`, or `Removed` which are filled out as appropriate. Here is the basic structure:
 
 ```
 # Changelog
@@ -247,8 +247,8 @@ The following workflows have been added to the [Cray-HPE/cray-product-catalog](h
 * [Build Artifacts](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/build-artifacts.yml) - Build the Docker image, Helm Charts, Python modules, etc for the component,
 * [Changelog Checker](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/changelog-checker.yml) - Check pull requests for modified changelogs, ensuring that release managers understand the changes being made to the component,
 * [Add Artifact Information to PR](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/pr-artifacts.yml) - Add artifact download links and deploy scripts to commits that are present in a given PR (if artifacts are directly deployable),
-* [Create Release](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/create-release.yml) - Build artifacts for a tagged commit (where the tag has a `v` prefix and SemVer-compatible version) and create a GitHub release or prerelease denoting the changes,
-* [Update CSM Manifest](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/update-csm-manifest.yml) - Update the CSM manifest (if the component is directly referenced) and create a pull request using a release or prerelease version of a Helm Chart.
+* [Create Release](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/create-release.yml) - Build artifacts for a tagged commit (where the tag has a `v` prefix and SemVer-compatible version) and create a GitHub release or pre-release denoting the changes,
+* [Update CSM Manifest](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/update-csm-manifest.yml) - Update the CSM manifest (if the component is directly referenced) and create a pull request using a release or pre-release version of a Helm Chart.
 * [Gitflow Merge Back](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/gitflow-mergeback.yml) - Autogenerate a PR from the `master` (or `main`) branch back to develop when a PR has been merged to `master` (or `main`) from a release or hotfix branch as per the official git-flow workflow.
 
 These workflows are denoted in the diagram above, and will be referenced in the developer workflows discussed below.
@@ -479,11 +479,11 @@ Finally, GitVersion assumes you know what you are doing when you create a releas
 1. When this commit is merged to the `develop` branch, the version there will be incremented as well.
 
 <a name="workflows-alpha-prerelease"></a>
-### Preparing an Alpha Prerelease
+### Creating an Alpha Pre-release
 
 **Used when:** You would like to release an "alpha" version of software, which resides on the `develop` branch.
 
-**Diagram**: This workflow is represented by the yellow circles on the left half of the [CSM-specific Workflow Diagram](#workflows-csm-diagram). As alpha prereleases are not considered common, the full workflow is not represented in the diagram, but the steps to create an alpha prerelease are shown below.
+**Diagram**: This workflow is represented by the yellow circles on the left half of the [CSM-specific Workflow Diagram](#workflows-csm-diagram). As alpha pre-releases are not considered common, the full workflow is not represented in the diagram, but the steps to create an alpha pre-release are shown below.
 
 **Prerequisites**:
 1. The develop branch is available and up-to-date in the local repository.
@@ -496,7 +496,7 @@ Finally, GitVersion assumes you know what you are doing when you create a releas
     ```
 
 **Procedure**:
-1. Note the version provided by GitVersion on the develop branch. This will be the version of the alpha prerelease.
+1. Note the version provided by GitVersion on the develop branch. This will be the version of the alpha pre-release.
     ```bash
     joe@dev ~/repo (develop) $ gitversion -showvariable SemVer
     1.5.0-alpha.166
@@ -520,7 +520,7 @@ Finally, GitVersion assumes you know what you are doing when you create a releas
     ✓ Run Create Release (1780442186) completed with 'success'
     ```
    or navigate to the "Actions" tab in the repository web interface, click on the "Create Release" workflow link on the left sidebar, and then click on the workflow run for the specific tag.
-4. To download artifacts from the build of this alpha prerelease, checkout the tag in the repo, and use the GitHub CLI to download artifacts as in the [Download Artifacts from a Build](#workflows-download-artifacts) workflow.
+4. To download artifacts from the build of this alpha pre-release, checkout the tag in the repo, and use the GitHub CLI to download artifacts as in the [Download Artifacts from a Build](#workflows-download-artifacts) workflow.
     ```bash
     joe@dev ~/repo (develop) $ git checkout v$(gitversion -showvariable SemVer)
     Note: switching to 'v1.5.0-alpha.166'.
@@ -539,7 +539,7 @@ Finally, GitVersion assumes you know what you are doing when you create a releas
     joe@dev ~/repo (tags/v1.5.0-alpha.166) $ diff -s artifacts.json artifacts/artifacts.json
     Files artifacts.json and artifacts/artifacts.json are identical
     ```
-5. To view the GitHub prerelease, click on "Releases" in the right sidebar of the repository "Code" tab on GitHub, or view it with the CLI:
+5. To view the GitHub pre-release, click on "Releases" in the right sidebar of the repository "Code" tab on GitHub, or view it with the CLI:
     ```bash
     joe@dev ~/repo (tags/v1.5.0-alpha.166) $ gh release view v$(gitversion -showvariable SemVer)
     title:	v1.5.0-alpha.166
@@ -557,16 +557,117 @@ Finally, GitVersion assumes you know what you are doing when you create a releas
 
 ![Alpha Prelease on GitHub Web](https://github.com/Cray-HPE/community/blob/main/contributors/diagrams/alpha-prerelease.png)
 
-### Preparing a Beta Release
+6. To use this alpha release in the CSM product (which should be rare), add the release artifacts to the CSM manifest using the [Auto-updating the CSM Manifest with a Release workflow](#workflows-update-csm-manifest).
 
+<a name="workflows-beta-prerelease"></a>
+### Creating a Beta Pre-release
+
+**Used when:** You would like to release an "beta" version of software, which starts with code on the `develop` branch and is used to do final testing and integration before becoming an official release. Beta releases are created from `release/X.Y.Z` branches branched from `develop`. Last minute fixes, changelog updates, and other versioning operations are the only changes allowed on release branches.
+
+**Diagram**: This workflow is represented by the green circles in the bottom center of the [CSM-specific Workflow Diagram](#workflows-csm-diagram). The steps to create a beta pre-release are shown below.
+
+**Prerequisites**:
+1. The develop branch is available and up-to-date in the local repository.
+    ```bash
+    joe@dev ~/repo (master) $ git checkout develop
+    Switched to branch 'develop'
+    Your branch is up to date with 'origin/develop'.
+    joe@dev ~/repo (develop) $ git pull
+    Already up to date.
+    ```
+
+**Procedure**:
+1. Create a release branch with the version you are attempting to release.
+    ```bash
+    joe@dev ~/repo (develop) $ git flow release start 1.5.0
+    Switched to a new branch 'release/1.5.0'
+    
+    Summary of actions:
+    - A new branch 'release/1.5.0' was created, based on 'develop'
+    - You are now on branch 'release/1.5.0'
+    
+    Follow-up actions:
+    - Bump the version number now!
+    - Start committing last-minute fixes in preparing your release
+    - When done, run:
+    
+         git flow release finish '1.5.0'
+    
+    joe@dev ~/repo (release/1.5.0) $ gitversion -showvariable SemVer
+    1.5.0-beta.1
+    ```
+    Note that GitVersion has taken notice of the release branch's version and updated the computed version with it.
+1. Update the `CHANGELOG.md` file by moving the content in the `## [Unreleased]` section to a new header like this:
+    ```
+    ## [1.5.0] - 2022-07-28
+    ```
+    At this point, the unreleased section should still be at the top of the file and it should be empty.
+1. Update the links at the bottom of the `CHANGELOG.md` file to point to the new release diff in GitHub. For example change this:
+    ```
+    [Unreleased]: https://github.com/Cray-HPE/cray-product-catalog/compare/1.4.23...HEAD
+    
+    [1.4.23]: https://github.com/Cray-HPE/cray-product-catalog/compare/1.4.22...1.4.23
+    ```
+    to this:
+    ```
+    [Unreleased]: https://github.com/Cray-HPE/cray-product-catalog/compare/1.5.0...HEAD
+
+    [1.5.0]: https://github.com/Cray-HPE/cray-product-catalog/compare/1.4.23...1.5.0
+    
+    [1.4.23]: https://github.com/Cray-HPE/cray-product-catalog/compare/1.4.22...1.4.23
+    ```
+1. Commit the changes to the `CHANGELOG.md` file and include any other versioning changes necessary for the repository. In general, most if not all of these versioning changes can be automated in the _Build Artifacts_ workflow for the repository. The changelog is an exception. Push the release branch to the remote repository.
+    ```bash
+    joe@dev ~/repo (release/1.5.0) $ git add CHANGELOG.md && git commit -m "Prepare release v1.5.0" && git flow release publish 1.5.0
+    ```
+1. Create a GitHub Release by tagging the latest commit on the branch with the value of the gitversion output.
+    ```bash
+    joe@dev ~/repo (develop) $ git tag v$(gitversion -showvariable SemVer) && git push origin v$(gitversion -showvariable SemVer)
+    Total 0 (delta 0), reused 0 (delta 0), pack-reused 0
+    To github.com:Cray-HPE/cray-product-catalog.git
+     * [new tag]         v1.5.0-beta.1 -> v1.5.0-beta.1
+    ```
+1. As with the [Alpha Pre-release workflow](#workflows-alpha-prerelease), the _Create Release_ workflow will build the beta artifacts and create a GitHub release based on the tag just created. Review the release information after the workflow has finished with the GitHub CLI or via the GitHub web.
+    ```bash
+    joe@dev ~/repo (release/1.5.0) $ gh release view v$(gitversion -showvariable SemVer)
+    title:	v1.5.0-beta.1
+    tag:	v1.5.0-beta.1
+    draft:	false
+    prerelease:	true
+    author:	github-actions[bot]
+    created:	2022-02-01T21:05:29Z
+    published:	2022-02-01T21:25:10Z
+    url:	https://github.com/Cray-HPE/cray-product-catalog/releases/tag/v1.5.0-beta.1
+    asset:	artifacts.json
+    --
+    ```
+1. To make this beta release a full production release, follow the [Preparing a Production/Stable Release workflow](#workflows-production-release).
+1. To use this beta release in the CSM product, add the release artifacts to the CSM manifest using the [Auto-updating the CSM Manifest with a Release workflow](#workflows-update-csm-manifest).
+
+<a name="workflows-hotfix"></a>
+### Fixing a Bug in a Production Release (hotfix)
+
+<a name="workflows-production-release"></a>
 ### Preparing a Production/Stable Release
 
-### Fixing a Bug in a Production Release
+1. Create a pull request for contributors to review the proposed release. Note that release branches merge into `master` as a base.
+    ```bash
+    joe@dev ~/repo (release/1.5.0) $ gh pr create --assignee me --base master --title "Release 1.5.0"
+    
+    Creating pull request for release/1.5.0 into master in Cray-HPE/cray-product-catalog
+    
+    ? Body <Received>
+    ? What's next? Submit
+    https://github.com/Cray-HPE/cray-product-catalog/pull/90
+    ```
 
+<a name="workflows-intermediate-release"></a>
 ### Creating an Intermediate Production Release
 
 https://stackoverflow.com/questions/69725913/gitflow-how-to-maintain-previous-releases
 
-### Auto-updating the CSM Manifest with a[ny] Release
+<a name="workflows-update-csm-manifest"></a>
+### Auto-updating the CSM Manifest with a Release
 
+<a name="workflows-gitflow-merge-backs"></a>
 ### Dealing with git-flow Merge Backs
