@@ -236,6 +236,7 @@ Below is a diagram based on the original git-flow workflow, but it includes spec
 
 ![CSM Git-flow Workflow and Actions](https://github.com/Cray-HPE/community/blob/main/contributors/diagrams/CSM%20Gitflow.drawio.svg)
 
+<a name="workflows-csm-gitflow-differences"></a>
 ### Differences with Original Git-flow
 
 The CSM-specific workflow differs in two areas to the original git-flow workflow. In the original git-flow, changes made to the release and hotfix branches are merged back to `develop` from those respective branches. This ensures that all commits that are in master are also in develop and can be incorporated with new features, even if they happen as a result of preparing releases (on release branches) or fixing already released code (on hotfix branches).
@@ -262,7 +263,7 @@ The following workflows have been added to the [Cray-HPE/cray-product-catalog](h
 * [Add Artifact Information to PR](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/pr-artifacts.yml) - Add artifact download links and deploy scripts to commits that are present in a given PR (if artifacts are directly deployable),
 * [Create Release](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/create-release.yml) - Build artifacts for a tagged commit (where the tag has a `v` prefix and SemVer-compatible version) and create a GitHub release or pre-release denoting the changes,
 * [Update CSM Manifest](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/update-csm-manifest.yml) - Update the CSM manifest (if the component is directly referenced) and create a pull request using a release or pre-release version of a Helm Chart.
-* [Gitflow Merge Back](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/gitflow-mergeback.yml) - Autogenerate a PR from the `master` (or `main`) branch back to develop when a PR has been merged to `master` (or `main`) from a release or hotfix branch as per the official git-flow workflow.
+* [Gitflow Merge Back](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/gitflow-mergeback.yml) - Autogenerate a PR from the `master` (or `main`) branch back to develop when a PR has been merged to `master` (or `main`) from a release or hotfix branch as per the official git-flow workflow. This workflow automates merging back in a different way than the original git-flow workflow. See why [here](#workflows-csm-gitflow-differences).
 
 These workflows are denoted in the diagram above, and will be referenced in the developer workflows discussed below.
 
@@ -723,3 +724,5 @@ https://stackoverflow.com/questions/69725913/gitflow-how-to-maintain-previous-re
 
 <a name="workflows-gitflow-merge-backs"></a>
 ### Dealing with git-flow Merge Backs
+
+See why [here](#workflows-csm-gitflow-differences).
