@@ -782,4 +782,22 @@ The workflow has three inputs:
     ![View Gitflow Merge Back PR list on GitHub Web](https://github.com/Cray-HPE/community/blob/main/contributors/diagrams/gitflow-merge-back-pr-list.png)
 1. Click on the pull request title and view the pull request. This should be a rather straightforward pull request and will be assigned to whomever merged the pull request to `master`.
     ![View Gitflow Merge Back PR Detail on GitHub Web](https://github.com/Cray-HPE/community/blob/main/contributors/diagrams/gitflow-merge-back-pr-detail.png)
-1. Merge the pull request when the merge requirements have been met. Any feature branches should rebase on the `develop` branch to stay in sync.
+1. Merge the pull request when the merge requirements have been met. Any feature branches should rebase on the `develop` branch to stay in sync. Note the version change on the `develop` branch once the pull request has been merged and the changes pulled to the local branch.
+    ```bash
+    joe@dev ~/repo (master) $ git checkout develop
+    joe@dev ~/repo (develop) $ gitversion -showvariable SemVer
+    1.5.0-alpha.166
+    joe@dev ~/repo (develop) $ git pull
+    remote: Enumerating objects: 1, done.
+    remote: Counting objects: 100% (1/1), done.
+    remote: Total 1 (delta 0), reused 0 (delta 0), pack-reused 0
+    Unpacking objects: 100% (1/1), 686 bytes | 686.00 KiB/s, done.
+    From github.com:Cray-HPE/cray-product-catalog
+       f930cec..5175f8f  develop    -> origin/develop
+    Updating f930cec..5175f8f
+    Fast-forward
+     CHANGELOG.md | 6 +++++-
+     1 file changed, 5 insertions(+), 1 deletion(-)
+    joe@dev ~/repo (develop) $ gitversion -showvariable SemVer
+    1.6.0-alpha.1
+    ```
