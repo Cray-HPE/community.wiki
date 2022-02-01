@@ -362,6 +362,10 @@ These workflows are denoted in the diagram above, and will be referenced in the 
     |\
     ```
 
+Test Screencast: 
+
+![Adding a Feature/Fixing a Bug in a Future Release Screencast](https://github.com/Cray-HPE/community/blob/main/contributors/diagrams/test.gif)
+
 ### Incrementing Versions for a Future Release
 
 ### Preparing an Alpha Release
