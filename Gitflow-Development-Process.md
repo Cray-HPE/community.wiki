@@ -555,9 +555,9 @@ Finally, GitVersion assumes you know what you are doing when you create a releas
     ...
     ```
 
-![Alpha Prelease on GitHub Web](https://github.com/Cray-HPE/community/blob/main/contributors/diagrams/alpha-prerelease.png)
+![Alpha Pre-release on GitHub Web](https://github.com/Cray-HPE/community/blob/main/contributors/diagrams/alpha-prerelease.png)
 
-6. To use this alpha release in the CSM product (which should be rare), add the release artifacts to the CSM manifest using the [Auto-updating the CSM Manifest with a Release workflow](#workflows-update-csm-manifest).
+6. To use this alpha release in the CSM product (which may be rare), add the release artifacts to the CSM manifest using the [Auto-updating the CSM Manifest with a Release workflow](#workflows-update-csm-manifest).
 
 <a name="workflows-beta-prerelease"></a>
 ### Creating a Beta Pre-release
@@ -641,6 +641,7 @@ Finally, GitVersion assumes you know what you are doing when you create a releas
     asset:	artifacts.json
     --
     ```
+    ![Beta Pre-release on GitHub Web](https://github.com/Cray-HPE/community/blob/main/contributors/diagrams/beta-prerelease.png)
 1. To make this beta release a full production release, follow the [Preparing a Production/Stable Release workflow](#workflows-production-release).
 1. To use this beta release in the CSM product, add the release artifacts to the CSM manifest using the [Auto-updating the CSM Manifest with a Release workflow](#workflows-update-csm-manifest).
 
