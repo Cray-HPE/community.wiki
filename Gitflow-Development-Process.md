@@ -366,6 +366,59 @@ Test Screencast:
 
 ![Adding a Feature/Fixing a Bug in a Future Release Screencast](https://github.com/Cray-HPE/community/blob/main/contributors/diagrams/test.gif)
 
+### Download Artifacts from a Build
+
+Using the GitHub CLI, you can download the artifacts built by the _Build Artifacts_ GitHub Action directly to your workspace. These artifacts are stored as build artifacts from the GitHub Actions workflows, and are the same artifacts as those that are subsequently uploaded to Artifactory during the same workflow.
+
+**Used when:** You would like to inspect artifacts locally in your terminal without downloading them through web links.
+
+**Prerequisties**:
+1. The repository is available and the branch is checked out and up-to-date in the local repository.
+
+**Procedure**:
+1. When looking for the latest artifacts built on a branch, simply download the name of the artifact. For example, to get the JSON file of the artifacts that were created in the latest build:
+    ```bash
+    joe@dev ~/repo (develop) $ gh run download -n artifacts.json
+
+    joe@dev ~/repo (develop) $ jq -r . artifacts.json
+    {
+      "IMAGE": "cray-product-catalog-update:1.4.24-alpha.5.20220131214053.b743cc3",
+      "IMAGE_TAG": "1.4.24-alpha.5.20220131214053.b743cc3",
+      "IMAGE_URL": "https://artifactory.algol60.net/ui/repos/tree/General/csm-docker%2Funstable%2Fcray-product-catalog-update%2F1.4.24-alpha.5.20220131214053.b743cc3",
+      "CHART": "cray-product-catalog-1.4.24-alpha.5+20220131214053.b743cc3",
+      "CHART_VERSION": "1.4.24-alpha.5+20220131214053.b743cc3",
+      "CHART_URL": "https://artifactory.algol60.net/ui/repos/tree/General/csm-helm-charts%2Funstable%2Fcray-product-catalog%2Fcray-product-catalog-1.4.24-alpha.5+20220131214053.b743cc3.tgz",
+      "PYMOD": "cray-product-catalog-1.4.24.dev5",
+      "PYMOD_URL": "https://artifactory.algol60.net/ui/repos/tree/General/csm-python-modules%2Fsimple%2Fcray-product-catalog%2Fcray_product_catalog-1.4.24.dev5-py3-none-any.whl"
+    }
+    ```
+1. Other artifacts (like the `helm-chart` and `deploy-script.sh`) can also be downloaded by name:
+    ```bash
+    joe@dev ~/repo (develop) $ gh run download -n deploy-script.sh && ls -l deploy-script.sh
+    -rw-r--r--  1 joe  staff  1898 Feb  1 11:18 deploy-script.sh
+    ```
+1. All artifacts for a run can be downloaded by issuing:
+    ```bash
+    joe@dev ~/repo (develop) $ gh run download
+    ```
+1. To download the artifacts from a different run on the current branch, or from a different run on a different branch, list the builds and select the run `ID`. Add that ID to the download command:
+    ```bash
+    joe@dev ~/repo (develop) $ $ gh run list -w build-artifacts.yml
+    STATUS  NAME                                                                                 WORKFLOW         BRANCH                      EVENT  ID          ELAPSED  AGE
+    ✓       Merge pull request #89 from Cray-HPE/feature/CASMFEAT-1234                           Build Artifacts  develop                     push   1775054286  3m28s    19h
+    ✓       CASMFEAT-1234: update README to reference LICENSE FILE                               Build Artifacts  feature/CASMFEAT-1234       push   1774918367  3m24s    20h
+    ✓       Merge pull request #88 from rkleinman-hpe/develop                                    Build Artifacts  develop                     push   1752607636  3m26s    5d
+
+    joe@dev ~/repo (develop) $ gh run download -D artifacts 1774918367
+    joe@dev ~/repo (develop) $  ls -l artifacts/
+    total 0
+    drwxr-xr-x  3 joe  staff   96 Feb  1 11:23 artifacts.json
+    drwxr-xr-x  3 joe  staff   96 Feb  1 11:23 deploy-script.sh
+    drwxr-xr-x  3 joe  staff   96 Feb  1 11:23 docker-image
+    drwxr-xr-x  3 joe  staff   96 Feb  1 11:23 helm-chart
+    drwxr-xr-x  4 joe  staff  128 Feb  1 11:23 pymod
+    ```
+
 ### Incrementing Versions for a Future Release
 
 ### Preparing an Alpha Release
