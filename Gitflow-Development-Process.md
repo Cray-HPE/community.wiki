@@ -263,7 +263,7 @@ The following workflows have been added to the [Cray-HPE/cray-product-catalog](h
 * [Add Artifact Information to PR](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/pr-artifacts.yml) - Add artifact download links and deploy scripts to commits that are present in a given PR (if artifacts are directly deployable),
 * [Create Release](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/create-release.yml) - Build artifacts for a tagged commit (where the tag has a `v` prefix and SemVer-compatible version) and create a GitHub release or pre-release denoting the changes,
 * [Update CSM Manifest](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/update-csm-manifest.yml) - Update the CSM manifest (if the component is directly referenced) and create a pull request using a release or pre-release version of a Helm Chart.
-* [Gitflow Merge Back](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/gitflow-mergeback.yml) - Autogenerate a PR from the `master` (or `main`) branch back to develop when a PR has been merged to `master` (or `main`) from a release or hotfix branch as per the official git-flow workflow. This workflow automates merging back in a different way than the original git-flow workflow. See why [here](#workflows-csm-gitflow-differences).
+* [Gitflow Merge Back](https://github.com/Cray-HPE/cray-product-catalog/actions/workflows/gitflow-mergeback.yml) - Autogenerate a PR from the `master` (or `main`) branch back to `develop` when a PR has been merged to `master` (or `main`) from a release or hotfix branch per the official git-flow workflow. This workflow automates merging back in a different way than the original git-flow workflow. See why [here](#workflows-csm-gitflow-differences).
 
 These workflows are denoted in the diagram above, and will be referenced in the developer workflows discussed below.
 
@@ -729,7 +729,9 @@ https://stackoverflow.com/questions/69725913/gitflow-how-to-maintain-previous-re
 
 **Procedure**:
 
-This procedure assumes that the stable release `v1.5.0` is being added to the CSM manifest. The logic for updating the CSM manifest is embedded within each repository's `update-csm-manifest.yml` workflow file.
+This procedure assumes that the stable release `v1.5.0` is being added to the CSM manifest. A pre-release can be used by specifying the corresponding tag used for that pre-release.
+
+The logic for updating the CSM manifest is embedded within each repository's `update-csm-manifest.yml` workflow file.
 
 The workflow has three inputs:
 * `version`: set this to the tag/github release version that will be added to the CSM manifest
@@ -757,7 +759,6 @@ The workflow has three inputs:
             joe@dev ~/repo (master) $ gh pr view 431 -R Cray-HPE/csm --web
             Opening github.com/Cray-HPE/csm/pull/431 in your browser.
             ```
-
     1. _via GitHub web_:
         1. Navigate to the "Actions" tab of the repository and click on the "Update CSM Manifest" workflow in the left sidebar
             ![Update CSM Manifest Workflow on GitHub Web](https://github.com/Cray-HPE/community/blob/main/contributors/diagrams/action-sidebar-update-csm-manifest.png)
@@ -771,4 +772,14 @@ The workflow has three inputs:
 <a name="workflows-gitflow-merge-backs"></a>
 ### Dealing with git-flow Merge Backs
 
-See why [here](#workflows-csm-gitflow-differences).
+**Used when**: You recently merged a release or hotfix branch to `master` via a pull request. Now you have to get the changes back to `develop` so future and current development can get in sync. See why this is done with `master` [here](#workflows-csm-gitflow-differences) instead of the way the original git-flow workflow does this.
+
+**Prerequisites**: A pull request has recently successfully been merged to the `master` branch.
+
+**Procedure**:
+
+1. Navigate to the pull requests for the repository in the GitHub web. If the _Gitflow Merge Back_ GitHub Actions workflow ran successfully, a "chore" pull request should be in the list with the `gitflow-maintenance` label.
+    ![View Gitflow Merge Back PR list on GitHub Web](https://github.com/Cray-HPE/community/blob/main/contributors/diagrams/gitflow-merge-back-pr-list.png)
+1. Click on the pull request title and view the pull request. This should be a rather straightforward pull request and will be assigned to whomever merged the pull request to `master`.
+    ![View Gitflow Merge Back PR Detail on GitHub Web](https://github.com/Cray-HPE/community/blob/main/contributors/diagrams/gitflow-merge-back-pr-detail.png)
+1. Merge the pull request when the merge requirements have been met. Any feature branches should rebase on the `develop` branch to stay in sync.
