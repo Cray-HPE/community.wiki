@@ -508,7 +508,7 @@ Finally, GitVersion assumes you know what you are doing when you create a releas
     To github.com:Cray-HPE/cray-product-catalog.git
      * [new tag]         v1.5.0-alpha.166 -> v1.5.0-alpha.166
     ```
-1. To watch the _Create Release_ workflow from your terminal, use the GitHub CLI and select the workflow run for the `v1.5.0-alpha.166` tag
+1. To watch the _Create Release_ GitHub Actions workflow from your terminal, use the GitHub CLI and select the workflow run for the `v1.5.0-alpha.166` tag
     ```bash
     joe@dev ~/repo (develop) $ gh run watch
     ? Select a workflow run  [Use arrows to move, type to filter]
@@ -519,7 +519,7 @@ Finally, GitVersion assumes you know what you are doing when you create a releas
     
     ✓ Run Create Release (1780442186) completed with 'success'
     ```
-   or navigate to the "Actions" tab in the repository web interface, click on the "Create Release" workflow link on the left sidebar, and then click on the workflow run for the specific tag.
+   or navigate to the "Actions" tab in the repository web interface, click on the "Create Release" link on the left sidebar, and then click on the workflow run for the specific tag.
 4. To download artifacts from the build of this alpha pre-release, checkout the tag in the repo, and use the GitHub CLI to download artifacts as in the [Download Artifacts from a Build](#workflows-download-artifacts) workflow.
     ```bash
     joe@dev ~/repo (develop) $ git checkout v$(gitversion -showvariable SemVer)
@@ -627,7 +627,7 @@ Finally, GitVersion assumes you know what you are doing when you create a releas
     To github.com:Cray-HPE/cray-product-catalog.git
      * [new tag]         v1.5.0-beta.1 -> v1.5.0-beta.1
     ```
-1. As with the [Alpha Pre-release workflow](#workflows-alpha-prerelease), the _Create Release_ workflow will build the beta artifacts and create a GitHub release based on the tag just created. Review the release information after the workflow has finished with the GitHub CLI or via the GitHub web.
+1. As with the [Alpha Pre-release workflow](#workflows-alpha-prerelease), the _Create Release_ GitHub Actions workflow will build the beta artifacts and create a GitHub pre-release based on the tag just created. Review the release information after the workflow has finished with the GitHub CLI or via the GitHub web.
     ```bash
     joe@dev ~/repo (release/1.5.0) $ gh release view v$(gitversion -showvariable SemVer)
     title:	v1.5.0-beta.1
@@ -644,12 +644,19 @@ Finally, GitVersion assumes you know what you are doing when you create a releas
     ![Beta Pre-release on GitHub Web](https://github.com/Cray-HPE/community/blob/main/contributors/diagrams/beta-prerelease.png)
 1. To make this beta release a full production release, follow the [Preparing a Production/Stable Release workflow](#workflows-production-release).
 1. To use this beta release in the CSM product, add the release artifacts to the CSM manifest using the [Auto-updating the CSM Manifest with a Release workflow](#workflows-update-csm-manifest).
+1. As bugs found in the beta release are fixed, add the changes to the release branch. GitVersion will increment the `PreReleaseTag` so that the new beta release is unique (e.g. `1.5.0-beta.2`). Update the changelog as necessary and tag the latest commit on the branch as in step #5. This will create a new release and build new artifacts that can be tested in isolation or added to the CSM manifest for further testing.
 
 <a name="workflows-hotfix"></a>
 ### Fixing a Bug in a Production Release (hotfix)
 
 <a name="workflows-production-release"></a>
 ### Preparing a Production/Stable Release
+
+**Used when**: You have a beta release or a hotfix that has been adequately vetted to become a production/stable release.
+
+**Diagram**: This workflow is represented by the green or red circles in the [CSM-specific Workflow Diagram](#workflows-csm-diagram) and the processes to create a production release (denoted as blue circles) from them.
+
+**Prerequisites**: This section assumes you have created a hotfix or [release](#workflows-beta-prerelease) branch to prepare for this upcoming production release. The steps below assume that a release branch is being merged to master to create a production release, but the steps are the same for a hotfix branch.
 
 1. Create a pull request for contributors to review the proposed release. Note that release branches merge into `master` as a base.
     ```bash
@@ -661,6 +668,37 @@ Finally, GitVersion assumes you know what you are doing when you create a releas
     ? What's next? Submit
     https://github.com/Cray-HPE/cray-product-catalog/pull/90
     ```
+1. When the PR has been approved, and any bugs have been patched with further beta/hotfix releases and tested, merge the PR to the `master` branch via the web or CLI (if you have permissions).
+1. Create a release by tagging the latest commit on the `master` branch. Since the PR that was merged in the example above was for version `1.5.0`, use `v1.5.0` as the tag.
+    ```bash
+    joe@dev ~/repo (develop) $ git checkout master
+    ...
+    joe@dev ~/repo (master) $ git pull
+    ...
+    joe@dev ~/repo (master) $ git tag v1.5.0 && git push origin v1.5.0
+    Total 0 (delta 0), reused 0 (delta 0), pack-reused 0
+    To github.com:Cray-HPE/cray-product-catalog.git
+     * [new tag]         v1.5.0 -> v1.5.0
+    
+    joe@dev ~/repo (master) $ gitversion -showvariable SemVer
+    1.5.0
+    ```
+1. As with the [Alpha](#workflows-alpha-prerelease) and [Beta](#workflows-beta-prerelease) Pre-release workflows, the _Create Release_ GitHub Actions workflow will now build production/stable artifacts and create a GitHub release (not a pre-release!) based on the tag just created. Review the release information after the workflow has finished with the GitHub CLI or via the GitHub web.
+    ```bash
+    joe@dev ~/repo (master) $ gh release view v$(gitversion -showvariable SemVer)
+    title:	v1.5.0
+    tag:	v1.5.0
+    draft:	false
+    prerelease:	false
+    author:	github-actions[bot]
+    created:	2022-02-01T21:56:10Z
+    published:	2022-02-01T22:08:25Z
+    url:	https://github.com/Cray-HPE/cray-product-catalog/releases/tag/v1.5.0
+    asset:	artifacts.json
+    --
+    ```
+    ![Production release on GitHub Web](https://github.com/Cray-HPE/community/blob/main/contributors/diagrams/production-release.png)
+1. To use this release in the CSM product, add the release artifacts to the CSM manifest using the [Auto-updating the CSM Manifest with a Release workflow](#workflows-update-csm-manifest).
 
 <a name="workflows-intermediate-release"></a>
 ### Creating an Intermediate Production Release
