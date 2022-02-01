@@ -71,6 +71,7 @@ Branching in the CSM environments using this workflow follow with the recommende
 
 Historic CSM monolith release branches (e.g. `release/csm-1.0`) should be ignored in the git-flow workflow. Backports and hotfixes to these branches should continue with the workflows associated with these branches.
 
+<a name="branch-example-gitversion-yml"></a>
 #### Example GitVersion.yml File
 
 The following `GitVersion.yml` file serves as a basic configuration that more or less works in most CSM component repositories. 
@@ -84,7 +85,7 @@ branches:
     mode: ContinuousDelivery
   develop:
     regex: ^develop$
-    increment: Minor
+    increment: Minor           ## The NEXT release will be 1.2.0 if the latest production release is 1.1.x
     mode: ContinuousDeployment
   release:
     # Do not consider legacy release/[shasta,csm]-* branches as gitflow release branches
@@ -107,6 +108,8 @@ ignore:
   sha: []
 merge-message-formats: {}
 ```
+
+It is **highly recommended** that you keep `increment: Minor` set for the `develop` branch. This means that backwards-compatible features are the default changes to the next production release. By setting the increment to `Minor` instead of `Patch`, that leaves room for hotfixes to use `Patch` versions to fix any issues to the new features that were introduced by the commits to develop and subsequently released on the production branch. See the [examples below](#workflows-incrementing-versions) for how to manage version changes using commit messages while in the process of development.
 
 Other branches such as `support` and `pull-request` are GitVersion defaults and may or may not be used.
 
@@ -243,6 +246,7 @@ The following workflows have been added to the [Cray-HPE/cray-product-catalog](h
 
 These workflows are denoted in the diagram above, and will be referenced in the developer workflows discussed below.
 
+<a name="workflows-adding-a-feature"></a>
 ### Adding a Feature/Fixing a Bug in a Future Release
 
 **Used when:** Adding a major, minor, or patch-level feature or fix to a future component release
@@ -362,10 +366,7 @@ These workflows are denoted in the diagram above, and will be referenced in the 
     |\
     ```
 
-Test Screencast: 
-
-![Adding a Feature/Fixing a Bug in a Future Release Screencast](https://github.com/Cray-HPE/community/blob/main/contributors/diagrams/test.gif)
-
+<a name="workflows-download-artifacts"></a>
 ### Download Artifacts from a Build
 
 Using the GitHub CLI, you can download the artifacts built by the _Build Artifacts_ GitHub Action directly to your workspace. These artifacts are stored as build artifacts from the GitHub Actions workflows, and are the same artifacts as those that are subsequently uploaded to Artifactory during the same workflow.
@@ -419,7 +420,55 @@ Using the GitHub CLI, you can download the artifacts built by the _Build Artifac
     drwxr-xr-x  4 joe  staff  128 Feb  1 11:23 pymod
     ```
 
-### Incrementing Versions for a Future Release
+<a name="workflows-incrementing-versions"></a>
+### Incrementing Major Versions for a Future Release
+
+The default [`GitVersion.yml` file](#branch-example-gitversion-yml) sets the `Increment` field in the `develop` branch to `Minor`. This means that the NEXT production release will be a minor version bump compared to the latest production release (i.e. latest tag on `master`).
+
+GitVersion allows you to control version increments through the `GitVersion.yml` file, but also through specific tags in commit messages. See the [GitVersion docs](https://gitversion.net/docs/reference/version-increments) for more information about version incrementing.
+
+Finally, GitVersion assumes you know what you are doing when you create a release or hotfix branch. It will calculate versions based on the SemVer version in the branch name. So a release branch of `release/1.5.2` will tell GitVersion that this is the upcoming release version 1.5.2 and will compute versions like `1.5.2-beta.#` and similarly for hotfix branches.
+
+**Used when:** You would like to control the version of the next release different than the automatic versioning provided by `GitVersion`.
+
+**Prerequisties**:
+1. The repository is available and a feature branch is checked out and up-to-date in the local repository.
+    ```bash
+    joe@dev ~/repo (develop) $ git flow feature start demo-increment
+    Switched to a new branch 'feature/demo-increment'
+    
+    Summary of actions:
+    - A new branch 'feature/demo-increment' was created, based on 'develop'
+    - You are now on branch 'feature/demo-increment'
+    
+    Now, start committing on your feature. When done, use:
+    
+         git flow feature finish demo-increment
+
+    joe@dev ~/repo (feature/demo-increment) $ gitversion -showvariable SemVer
+    1.5.0-demo-increment.1
+    ```
+
+**Procedure**:
+1. Commit a change to the repository that involves a backwards-incompatible change, and therefore a major version change.
+    ```bash
+    joe@dev ~/repo (feature/demo-increment*) $ $ git commit -m "Update dependencies; add breaking change"
+    [feature/demo-increment 67b6422] Update dependencies; add breaking change
+     Date: Tue Feb 1 11:54:47 2022 -0600
+     2 files changed, 5 insertions(+), 2 deletions(-)
+    joe@dev ~/repo (feature/demo-increment) $ gitversion -showvariable SemVer
+    1.5.0-demo-increment.1
+    ```
+1. At this point, the version is still `1.5.x`, but this is a breaking change. Coax GitVersion to making the version update by adding `+semver: major` or `+semver: breaking` to the commit message:
+    ```bash
+    joe@dev ~/repo (feature/demo-increment) $ git commit --amend -m "Update dependencies; add breaking change" -m "+semver: major"
+    [feature/demo-increment 57e3d6f] Update dependencies; add breaking change
+     Date: Tue Feb 1 11:54:47 2022 -0600
+     2 files changed, 5 insertions(+), 2 deletions(-)
+    joe@dev ~/repo (feature/demo-increment) $ gitversion -showvariable SemVer
+    2.0.0-demo-increment.1
+    ```
+1. When this commit is merged to the `develop` branch, the version there will be incremented as well.
 
 ### Preparing an Alpha Release
 
