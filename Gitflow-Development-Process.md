@@ -684,7 +684,7 @@ Finally, GitVersion assumes you know what you are doing when you create a releas
 **Procedure**:
 1. Create a pull request for contributors to review the proposed release. Note that release branches merge into `master` as a base.
     ```bash
-    joe@dev ~/repo (release/1.5.0) $ gh pr create --assignee me --base master --title "Release 1.5.0"
+    joe@dev ~/repo (release/1.5.0) $ gh pr create --assignee @me --base master --title "Release 1.5.0"
     
     Creating pull request for release/1.5.0 into master in Cray-HPE/cray-product-catalog
     
