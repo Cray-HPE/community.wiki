@@ -193,30 +193,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+
 - Changed some thingy to the new thingy (CASMFEAT-1234)
 
 ## [1.0.0] - 2021-07-28
+
 ### Added
+
 - Entries for new stuff
 - Go here
 - You can even take credit for your own changes by @'ing yourself: @rkleinman-hpe
 
 ### Changed
+
 - Changed stuff
 - Goes here
 - And don't forget to reference an issue ticket like CASMFEAT-456, if relevant
 
 ### Removed
+
 - Notes about removed stuff
 - Go here
 - But don't just copy git commit messages here
 - People who want to know if they should take the changes are the audience
 
 ## [0.3.0] - 2020-07-28
+
 ### Added
+
 - You get the idea.
 ...
 ```
+
+**WARNING**: The spacing in this file is important for rendering, specifically after subheadings (`##` and `###`), cuz Markdown.
 
 **NOTE** that the supporting [Changelog Checker GitHub Action](#workflows-github-actions) will fail if a pull request does not contain a modified changelog file.
 
