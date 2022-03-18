@@ -129,6 +129,11 @@
 
   * Dependencies go under the `dependencies` field in Chart.yaml; requirements.yaml is deprecated.
 
+    * Use repository URLs, not aliases. The CSM chart repository is at `https://artifactory.algol60.net/artifactory/csm-helm-charts/`.
+
+  * Use [artifacthub.io annoations](https://artifacthub.io/docs/topics/annotations/helm/), specifically `artifacthub.io/license`
+    and `artifacthub.io/images` to list the chart's dependent images.
+
 * Kubernetes resources should include recommended defaults. Consult https://snyk.io/security-rules/kubernetes/.
 
 * Reference image repositories from _official_ upstream registries (e.g., `docker.io/libary/alpine:latest`) as opposed to HPE registry
