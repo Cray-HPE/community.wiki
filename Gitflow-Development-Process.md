@@ -116,7 +116,7 @@ Other branches such as `support` and `pull-request` are GitVersion defaults and 
 <a name="versioning"></a>
 ## Versioning
 
-After installing the `gitversion` CLI tool, either run the `gitversion init` utility to set up the configuration file, or use the example file from above. GitVersion is highly configurable and it is recommended to use the example file.
+After installing the `gitversion` CLI tool, either run the `gitversion init` utility to set up the configuration file, or use the example file from above. GitVersion is highly configurable, and it is recommended to use the example file.
 
 <a name="versioning-get-version"></a>
 ### Get the version
@@ -137,7 +137,7 @@ joe@dev ~/repo (develop) $ gitversion
 }
 ```
 
-GitVersion outputs more information than what is shown above that may or may not be useful. All of the variables that are output are explained in the [GitVersion docs](https://gitversion.net/docs/reference/variables). Typically the `SemVer` field is the most useful and is used to determine versions in the developer workflows in this guide. For simplicity, add `jq` to just get the `SemVer` field or use the `showvariable` option:
+GitVersion outputs more information than what is shown above and that may or may not be useful. All of the variables that are output are explained in the [GitVersion docs](https://gitversion.net/docs/reference/variables). Typically the `SemVer` field is the most useful and is used to determine versions in the developer workflows in this guide. For simplicity, add `jq` to just get the `SemVer` field or use the `showvariable` option:
 
 ```bash
 joe@dev ~/repo (develop) $ gitversion | jq -r .SemVer
@@ -179,9 +179,9 @@ For a stable/production release, no pre-release information is present.
 <a name="keep-a-changelog"></a>
 ### Keep A Changelog
 
-This developer guide assumes that the repository has its own `CHANGELOG.md` file, and that the file follows the [Keep A Changelog](https://keepachangelog.com) format. Automated processes assume this file is in this format in order to produce release notes that are made available to CSM release managers when manifest pull requests are created.
+This developer guide assumes that the repository has its own `CHANGELOG.md` file and that the file follows the [Keep A Changelog](https://keepachangelog.com) format. Automated processes assume this file is in this format in order to produce release notes that are made available to CSM release managers when manifest pull requests are created.
 
-By keeping a changelog and making updates to it as the changes are made, it makes it easier for release managers to make proper decisions on when and why to include a new component, and helps other developers who may be integrating with the component apprised of the differences between versions.
+By keeping a changelog and making updates to it as the changes are made, it makes it easier for release managers to make proper decisions on when and why to include a new component, and helps other developers who may be integrating with the component be apprised of the differences between versions.
 
 The format is very simple. Unreleased changes go at the top, with released (or soon-to-be-released) changes following in order. Each section has one or more of the following subsections: `Added`, `Changed`, or `Removed` which are filled out as appropriate. Here is the basic file structure:
 
