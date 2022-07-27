@@ -817,9 +817,9 @@ The logic for updating the CSM manifest is embedded within each repository's `up
 **Procedure**:
 
 The _Update CSM Manifest_ GitHub Actions workflow must be manually run for this procedure. It has three inputs:
-    * `version`: set this to the tag whose release artifacts will be changed to the CSM manifest,
-    * `csm-branch` (default: `main`): set this to the branch in the [Cray-HPE/csm repository](https://github.com/Cray-HPE/csm) that a pull request should be made to,
-    * `create-pr-draft` (default: `true`): if set to true, generate a draft pull request.
+* `version`: set this to the tag whose release artifacts will be changed to the CSM manifest,
+* `csm-branch` (default: `main`): set this to the branch in the [Cray-HPE/csm repository](https://github.com/Cray-HPE/csm) that a pull request should be made to,
+* `create-pr-draft` (default: `true`): if set to true, generate a draft pull request.
 
 1. Run the _Update CSM Manifest_ GitHub Actions workflow via the GitHub web or the GitHub CLI.
     1. _via GitHub CLI_:
