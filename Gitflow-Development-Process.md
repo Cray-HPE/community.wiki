@@ -61,7 +61,7 @@ The GitHub CLI is very useful for interacting with GitHub actions, GitHub releas
 <a name="branch-conventions"></a>
 ## Branch Conventions
 
-Branching in the CSM environments using this workflow follow with the recommended git-flow naming conventions:
+Branching in the CSM environments using this workflow follows the recommended git-flow naming conventions:
 
 * `master` (or `main`) as the production-ready release branch (this guide uses `master`, but `main` can be used interchangeably),
 * `develop` as the latest development changes for the "next release", where the next release is a major or minor version increment (this is configurable in GitVersion) from the latest production release,
