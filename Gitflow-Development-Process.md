@@ -230,7 +230,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 **WARNING**: The spacing in this file is important for rendering, specifically after subheadings (`##` and `###`), cuz Markdown.
 
-**NOTE**: The [Changelog Checker GitHub Action](#workflows-github-actions) will fail if a pull request does not contain a modified changelog file.
+**NOTE**: The [Changelog Checker GitHub Action](#workflows-github-actions) will fail if a pull request does not contain a modified changelog file. Admittedly, this can be a pain because it forces a changelog entry for every pull request even if the request only contains insignificant changes. Regardless, the Changelog Checker's nagging does ensure that the changelog is updated, which is overall a beneficial thing.
 
 ## CSM Workflows
 
@@ -251,7 +251,7 @@ Below is a diagram based on the original git-flow workflow, but it includes CSM-
 <a name="workflows-csm-gitflow-differences"></a>
 ### Differences with Original Git-flow
 
-The CSM-specific workflow differs with the original git-flow workflow in one specific area. In the original git-flow, changes made to the release and hotfix branches are merged back to `develop` from those respective branches. This ensures that all commits that are in master are also in develop and can be incorporated with in-progress and future feature branches, even if they happen as a result of preparing releases (on release branches) or fixing already released code (on hotfix branches).
+The CSM-specific workflow differs from the original git-flow workflow in one specific area. In the original git-flow, changes made to the release and hotfix branches are merged back to `develop` from those respective branches. This ensures that all commits that are in master are also in develop and can be incorporated with in-progress and future feature branches, even if they happen as a result of preparing releases (on release branches) or fixing already released code (on hotfix branches).
 
 With the CSM-specific workflow, the `master` branch is merged back to `develop` after release and hotfix branches have been merged. There are two reasons this is done:
 
@@ -497,7 +497,7 @@ Finally, GitVersion assumes you know what version you want when you create a rel
     joe@dev ~/repo (feature/demo-increment) $ gitversion -showvariable SemVer
     1.5.0-demo-increment.1
     ```
-1. At this point, the version is still `1.5.x`, but this is a breaking change. Coax GitVersion to making the version update by adding `+semver: major` or `+semver: breaking` to the commit message:
+1. At this point, the version is still `1.5.x`, but this is a breaking change. Coax GitVersion into making the version update by adding `+semver: major` or `+semver: breaking` to the commit message:
     ```bash
     joe@dev ~/repo (feature/demo-increment) $ git commit --amend -m "Update dependencies; add breaking change" -m "+semver: major"
     [feature/demo-increment 57e3d6f] Update dependencies; add breaking change
