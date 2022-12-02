@@ -609,9 +609,12 @@ Finally, GitVersion assumes you know what version you want when you create a rel
     ```
 
 **Procedure**:
+1. Set an environment variable RELEASE_VERSION equal to the release's version. This aids in cutting and pasting the following commands. This example uses
+   ```bash
+   joe@dev ~/repo (develop) $export RELEASE_VERSION="1.5.0"
 1. Create a release branch with the version you are attempting to release.
     ```bash
-    joe@dev ~/repo (develop) $ git flow release start 1.5.0
+    joe@dev ~/repo (develop) $ git flow release start ${RELEASE_VERSION}
     Switched to a new branch 'release/1.5.0'
     
     Summary of actions:
@@ -650,7 +653,7 @@ Finally, GitVersion assumes you know what version you want when you create a rel
     ```
 1. Commit the changes to the `CHANGELOG.md` file and include any other versioning changes necessary for the repository. In general, most if not all of these versioning changes can be automated in the _Create Release_ workflow for the repository. The changelog is an exception. Push the release branch to the remote repository.
     ```bash
-    joe@dev ~/repo (release/1.5.0) $ git add CHANGELOG.md && git commit -m "Prepare release v1.5.0" && git flow release publish 1.5.0
+    joe@dev ~/repo (release/1.5.0) $ git add CHANGELOG.md && git commit -m "Prepare release v${RELEASE_VERSION}" && git flow release publish ${RELEASE_VERSION}
     ```
 1. Create a GitHub pre-release by tagging the latest commit on the branch with the value of the `gitversion` output.
     ```bash
