@@ -611,7 +611,7 @@ Finally, GitVersion assumes you know what version you want when you create a rel
 **Procedure**:
 1. Set an environment variable RELEASE_VERSION equal to the release's version. This aids in cutting and pasting the following commands. This example uses
    ```bash
-   joe@dev ~/repo (develop) $export RELEASE_VERSION="1.5.0"
+   joe@dev ~/repo (develop) $ export RELEASE_VERSION="1.5.0"
 1. Create a release branch with the version you are attempting to release.
     ```bash
     joe@dev ~/repo (develop) $ git flow release start ${RELEASE_VERSION}
