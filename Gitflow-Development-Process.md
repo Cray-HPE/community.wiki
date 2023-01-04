@@ -769,7 +769,7 @@ Finally, GitVersion assumes you know what version you want when you create a rel
     https://github.com/Cray-HPE/cray-product-catalog/pull/90
     ```
 1. When the PR has been approved, and any bugs have been patched with further beta/hotfix releases and tested, merge the PR to the `master` branch via the web or CLI (if you have permissions).
-1. Create a release by tagging the latest commit on the `master` branch, which is the merge commit from the pull request. Since the PR that was merged in the example above was for version `1.5.0`, use `v1.5.0` as the tag. Do NOT use the generated version from GitVersion here, you must specify the version.
+1. Create a release by tagging the latest commit on the `master` branch, which is the merge commit from the pull request. Since the PR that was merged in the example above was for version `1.5.0`, use `v1.5.0` as the tag. Do NOT use the generated version from GitVersion here, you must specify the version. (gitversion appends a '-rc' pre-release version to this. This may indicate that we have gitversion misconfigured.)
     ```bash
     joe@dev ~/repo (release/1.5.0) $ git checkout master
     ...
