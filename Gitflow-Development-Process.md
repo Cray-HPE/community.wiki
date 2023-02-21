@@ -801,10 +801,33 @@ Finally, GitVersion assumes you know what version you want when you create a rel
     ![Production release on GitHub Web](https://github.com/Cray-HPE/community/blob/main/contributors/diagrams/production-release.png)
 1. To use this release in the CSM product, add the release artifacts to the CSM manifest using the [Auto-updating the CSM Manifest with a Release workflow](#workflows-update-csm-manifest).
 
-<a name="workflows-intermediate-release"></a>
-### Creating an Intermediate Production Release
+<a name="creating-a-support-branch"></a>
+### Workflow: Creating a Support branch
 
-**Under construction**. This section should consider https://stackoverflow.com/questions/69725913/gitflow-how-to-maintain-previous-releases
+**Used when**: You need to continue adding changes (bugfixes, etc.) to a previously released version of the software. Because the HEAD of master has moved on past the previously released version, you need a new branch.
+
+**Prerequisites**: A previously released version of the software exists on the master/main branch.
+
+**Procedure**:
+
+1. Check out the master/main branch. Ensure that it is up to date.
+    ```bash
+    joe@dev ~/repo (master) $ git checkout master
+    joe@dev ~/repo (master) $ git checkout pull
+    ```
+1. Create a support branch from tag X.Y.Z. The support branch is named support/X.Y.
+    ```bash
+    joe@dev ~/repo (master) $ git checkout <vX.Y.Z> -b support/X.Y
+    ```
+
+1. Push the support branch to the remote repository.
+    ```bash
+    joe@dev ~/repo (master) $ git push support/X.Y
+    ```
+
+1. Make changes to the support branch in the same fashion as you would to the master/main branch. 
+    a. Create a release branch from the support branch and a resulting pull request to the support branch. See [here](#workflows-production-release).
+    b. Once the pull request is merged, pull the support/X.Y branch and tag it with the appropriate tag. The tag is what causes a stable artifact to be built. The tag should be one Z-increment higher than the last X.Y.Z tag on this branch.
 
 <a name="workflows-update-csm-manifest"></a>
 ### Workflow: Auto-updating the CSM Manifest with a Release
