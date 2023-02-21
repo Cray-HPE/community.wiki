@@ -804,7 +804,7 @@ Finally, GitVersion assumes you know what version you want when you create a rel
 <a name="creating-a-support-branch"></a>
 ### Workflow: Creating a Support branch
 
-**Used when**: You need to continue adding changes (bugfixes, etc.) to a previously released version of the software. Because the HEAD of master has moved on past the previously released version, you need a new branch.
+**Used when**: You need to continue adding changes (bugfixes, etc.) to a previously released version of the software. Because the HEAD of master has moved on past the previously released version, you need a new branch. If the master/main branch is still pointing at a version of software that is compatible with the release, then consider [hotfixing](#workflows-hotfix-release) the branch instead.
 
 **Prerequisites**: A previously released version of the software exists on the master/main branch.
 
@@ -815,7 +815,7 @@ Finally, GitVersion assumes you know what version you want when you create a rel
     joe@dev ~/repo (master) $ git checkout master
     joe@dev ~/repo (master) $ git checkout pull
     ```
-1. Create a support branch from tag X.Y.Z. The support branch is named support/X.Y.
+1. Create a support branch from tag X.Y.Z. This tag will likely be the highest Z-increment for the X.Y release. For example, if there existed a v2.0.1 tag and a v2.0.2 tag, choose the v2.0.2 tag. The support branch is named support/X.Y.
     ```bash
     joe@dev ~/repo (master) $ git checkout <vX.Y.Z> -b support/X.Y
     ```
@@ -826,8 +826,15 @@ Finally, GitVersion assumes you know what version you want when you create a rel
     ```
 
 1. Make changes to the support branch in the same fashion as you would to the master/main branch. 
-    a. Create a release branch from the support branch and a resulting pull request to the support branch. See [here](#workflows-production-release).
-    b. Once the pull request is merged, pull the support/X.Y branch and tag it with the appropriate tag. The tag is what causes a stable artifact to be built. The tag should be one Z-increment higher than the last X.Y.Z tag on this branch.
+    1. Create a release branch from the support branch and a resulting pull request to the support branch. See [here](#workflows-production-release).
+
+1. Once the pull request is merged, pull the support/X.Y branch and tag it with the appropriate tag. The tag is what causes a stable artifact to be built. The tag should be one Z-increment higher than the last X.Y.Z tag on this branch.
+    ```bash
+    joe@dev ~/repo (master) $ git co support/X.Y
+    joe@dev ~/repo (master) $ git pull
+    joe@dev ~/repo (master) $ git tag vX.Y.Z && git push vX.Y.Z
+
+1. Further, fixes to the support branch will be treated like [hotfixes](#workflows-hotfix-release) with the support branch standing in for the master/main branch.
 
 <a name="workflows-update-csm-manifest"></a>
 ### Workflow: Auto-updating the CSM Manifest with a Release
