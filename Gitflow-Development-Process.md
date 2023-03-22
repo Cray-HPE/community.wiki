@@ -836,6 +836,8 @@ Finally, GitVersion assumes you know what version you want when you create a rel
 
 1. Further fixes to the support branch will be treated like [hotfixes](#workflows-hotfix-release) with the support branch being used rather than the master/main branch.
 
+**Note:** This fix may need to be manually cherry-picked back to other support branches or to the master branch, if the bug exists on one of those branches.
+
 <a name="workflows-update-csm-manifest"></a>
 ### Workflow: Auto-updating the CSM Manifest with a Release
 
